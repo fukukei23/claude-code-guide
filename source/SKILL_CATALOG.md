@@ -54,6 +54,7 @@
 | `sentaku` | 選択肢(A/B/C)の深掘り比較→淘汰→推奨。teian(浅)とbrainstorming(深)の間 | 「比較して」「深掘りして」「メリデメ教えて」「徹底的に」`/sentaku` |
 | `remove-huadian` | AI生成の古代中国女性画像に強制付加される花鈿（眉間の赤点）を画像処理で除去 | 「花鈿除去」「赤点消して」`/remove-huadian` |
 | `demo-site-sales` | ホームページない店舗向けデモサイト(HTML)+営業文面を自動生成（送信は手動） | 「デモサイト作って」「Web制作の新規開拓」`/demo-site-sales` |
+| `reverse-engineer-anything` | REA（`rea` CLI）でAPK・Electron/JS・各種バイナリを静的解析し、仕様メモ化する手順。クリーンルーム実装の入口（MCPは既定無効・CLI主経路） | 「APKを解析して」「アプリを解体して」 → 詳細は [27章](27_リバースエンジニアリング.md) |
 
 ---
 
