@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リバースエンジニアリング — Claude Code Guide</title>
+    <meta name="description" content="Claude Code CLI リバースエンジニアリングの解説 — AIコーディングアシスタント完全ガイド">
+    <meta property="og:title" content="リバースエンジニアリング — Claude Code Guide">
+    <meta property="og:description" content="Claude Code CLI リバースエンジニアリングの解説">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fukukei23.github.io/claude-code-guide/chapters/27-reverse-engineering.html">
+    <meta property="og:image" content="https://fukukei23.github.io/claude-code-guide/assets/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <button class="menu-toggle" aria-label="メニュー" id="menuToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <a href="../index.html" class="site-title">⚡ Claude Code Guide</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="テーマ切替">
+            <span class="icon-light">☀️</span>
+            <span class="icon-dark">🌙</span>
+        </button>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html">🏠 ホーム</a>
+        </div>
+        
+        <a href="00-cheatsheet.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📋</span>
+            早見表
+        </a>
+        
+        <a href="01-basics.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🏗️</span>
+            基礎概念
+        </a>
+        
+        <a href="02-commands.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⌨️</span>
+            コマンド一覧
+        </a>
+        
+        <a href="03-skills.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🎯</span>
+            スキルシステム
+        </a>
+        
+        <a href="04-mcp.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔌</span>
+            MCPサーバー
+        </a>
+        
+        <a href="05-hooks.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🪝</span>
+            フック
+        </a>
+        
+        <a href="06-memory.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🧠</span>
+            メモリ
+        </a>
+        
+        <a href="07-agents.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🤖</span>
+            エージェント
+        </a>
+        
+        <a href="08-config.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⚙️</span>
+            設定ファイル
+        </a>
+        
+        <a href="09-integration.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔗</span>
+            統合
+        </a>
+        
+        <a href="10-keybindings.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🎛️</span>
+            CLI操作・キーバインド
+        </a>
+        
+        <a href="10.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            用語集
+        </a>
+        
+        <a href="11-glossary.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📖</span>
+            用語集
+        </a>
+        
+        <a href="12-tips.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">💡</span>
+            現場の知見
+        </a>
+        
+        <a href="13-external-references.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔗</span>
+            外部参考資料
+        </a>
+        
+        <a href="14-agent-engineering-layers.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🏗️</span>
+            エージェント工学の階層
+        </a>
+        
+        <a href="15-official-docs-index.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📚</span>
+            公式ドキュメント索引
+        </a>
+        
+        <a href="16-knowledge-storage.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🗂️</span>
+            知識の保存先の使い分け
+        </a>
+        
+        <a href="17-dev-cycle.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔄</span>
+            dev-cycle
+        </a>
+        
+        <a href="18-glm-rate-proxy.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⚡</span>
+            GLM Rate Proxy
+        </a>
+        
+        <a href="19-ssot-search.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            SSOTから探して
+        </a>
+        
+        <a href="19-context-savings.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">✂️</span>
+            コンテキスト節約術
+        </a>
+        
+        <a href="20-cost-optimization.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">💰</span>
+            コスト最適化
+        </a>
+        
+        <a href="21-loop-system.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔁</span>
+            ループシステム（Loop Engineering）
+        </a>
+        
+        <a href="22-decisions-log.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🧩</span>
+            決定ログ
+        </a>
+        
+        <a href="22.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            公式ドキュメント索引
+        </a>
+        
+        <a href="23-version-management.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔧</span>
+            バージョン管理
+        </a>
+        
+        <a href="24-mobile-remote.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📱</span>
+            スマホからのリモート操作
+        </a>
+        
+        <a href="25-windows-wsl.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🪟</span>
+            Windows⇔WSL 設定同期
+        </a>
+        
+        <a href="26-desktop-mod.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔧</span>
+            Claude Code Desktop 改造
+        </a>
+        
+        <a href="27-reverse-engineering.html"
+           class="sidebar-link active">
+            <span class="sidebar-icon">🔬</span>
+            リバースエンジニアリング
+        </a>
+        
+        <a href="skill-catalog.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            Skill カタログ
+        </a>
+        
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content">
+        <div class="chapter-nav-top">
+            
+            <a href="26-desktop-mod.html" class="nav-prev">← Claude Code Desktop 改造</a>
+            
+            
+            <a href="skill-catalog.html" class="nav-next">Skill カタログ →</a>
+            
+        </div>
+
+        <article class="chapter-body">
+            <hr />
+<h2>title: リバースエンジニアリング
+icon: 🔬
+slug: 27-reverse-engineering
+card_desc: REAでアプリを解析して<span class="term" tabindex="0">仕様<span class="term-popup">「どう動くべきか」の取り決め。仕様書＝要件と動作の定義を書いた文書</span></span>メモにし、別<span class="term" tabindex="0">セッション<span class="term-popup">Claude Codeの1回の対話単位。起動から終了までの会話と作業状態のこと。長く使うと内容が混ざるため、トピックの区切りで新セッションに引き継ぐ運用をする</span></span>でクリーンルーム<span class="term" tabindex="0">実装<span class="term-popup">設計や仕様を、実際に動くコードに作り込むこと。「実装済み」＝コードとして完成している状態</span></span>する手順 — 対象の選び方・実績・落とし穴</h2>
+<h1>27 リバースエンジニアリング — REAで解析し、クリーンルームで作る</h1>
+<div class="callout callout-tip"><p>💡 <strong>章の核</strong>: 解析する人（セッション）と作る人（セッション）を分ける。作る側には「仕様メモ」だけを渡し、元コードは見せない。</p></div>
+<div class="callout callout-info"><p>事実は2026-10-24〜11-01の運用記録に基づく。REAの<span class="term" tabindex="0">バージョン<span class="term-popup">ソフトウェアやファイルの「どの時点の状態か」を示す番号。v1.2等。更新のたびに番号が上がる</span></span>など変わりやすい値は導入時点のもの。</p></div>
+<hr />
+<h2>&lt;a id=&quot;overview&quot;&gt;&lt;/a&gt;概要：これは何か</h2>
+<p>アプリ（APKなど）を解析して仕組みを仕様に落とし、その仕様だけから別セッションで再実装する手法です。道具は <strong>REA（Reverse Engineer Anything）</strong> です。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>道具</th>
+<th>正体</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rea</code> CLI</td>
+<td>npm <code>rea-agents</code>（6.7.0で導入）。<strong>主経路</strong></td>
+<td>常時利用可（コンテキストコスト0）</td>
+</tr>
+<tr>
+<td>Skill <code>reverse-engineer-anything</code></td>
+<td><code>rea setup</code> が <code>~/.claude/skills/</code> に設置。手順の正典</td>
+<td>ローカルSkill（claude.ai側のSkill検索には出ない）</td>
+</tr>
+<tr>
+<td><span class="term" tabindex="0">MCP<span class="term-popup">Model Context Protocol（エムシーピー）の略。AIに外部ツール（検索・GitHub・データベース等）を繋ぐための共通接続規格。USBのような「差せば繋がる」仕組みでAIの能力を拡張する</span></span> <code>rea</code></td>
+<td>207ツール・約3.4MBの<span class="term" tabindex="0">スキーマ<span class="term-popup">データの型・形の決まり。「このファイルには何の項目が必須か」等の定義。決まりに合っているか機械で検査できる</span></span></td>
+<td><strong>登録済み・既定無効</strong>。必要時のみ <code>/mcp enable rea</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p>⚠️ Skill名が思い出せない時は、まず手元のSkillカタログ（<code>SKILL_CATALOG</code>）を検索する。ローカルSkillは外部のSkill検索では見つからない。</p></div>
+<p>MCP側の注意は <a href="04-mcp.html#rea">04 MCPサーバー</a>、Skillの位置づけは <a href="03-skills.html#reverse-engineer-anything">03 <span class="term" tabindex="0">スキル<span class="term-popup">Claude Codeで「特定の作業手順」をパッケージ化したもの。SKILL.mdに手順を書いておくと、対応する場面でAIがその手順を読み込んで従う。経験を再利用する仕組み</span></span>システム</a> も参照。</p>
+<hr />
+<h2>&lt;a id=&quot;usage&quot;&gt;&lt;/a&gt;使い方：CLI主経路</h2>
+<p>MCPを有効にしなくても、CLIは同一エンジンで同等機能を持ちます。</p>
+<pre><code class="language-bash">REA_JADX_MCP_JAR=~/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar \
+  ~/.nvm/versions/node/v24.22.1/bin/rea &lt;command&gt; &lt;apk&gt; ...
+</code></pre>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th><span class="term" tabindex="0">コマンド<span class="term-popup">ターミナルに入力してコンピュータに与える一行の指示。lsやcdのように『プログラム名+補足指定』で構成される</span></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>APK基本情報（権限・<span class="term" tabindex="0">クラス<span class="term-popup">データとその操作をひとまとめにした設計図。オブジェクト指向の基本単位</span></span>数）</td>
+<td><code>rea inspect-android-package &lt;apk&gt;</code></td>
+</tr>
+<tr>
+<td>クラス検索</td>
+<td><code>rea search-android-classes &lt;apk&gt; &lt;query&gt;</code></td>
+</tr>
+<tr>
+<td>メソッド逆<span class="term" tabindex="0">コンパイル<span class="term-popup">人が読むソースコードを、コンピュータが実行できる形式に変換すること</span></span></td>
+<td><code>rea inspect-android-method &lt;apk&gt; &lt;class&gt; &lt;method&gt;</code></td>
+</tr>
+<tr>
+<td>Electron/JS静的解析</td>
+<td><code>rea analyze-javascript-application &lt;dir&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>前提条件</h3>
+<ul>
+<li>Node.js は <strong>24.22.1以上</strong>（導入時に v24.16.0 → v24.22.1 へ更新）</li>
+<li>APK解析には headless JADX と JDK 21。ネイティブバイナリ解析は Ghidra などが必要だが、<strong>Ghidraは未導入</strong></li>
+<li>MCPが必要な時だけ <code>/mcp enable rea</code>。常時有効化へ見直す条件は導入記録の falsification に書かれている</li>
+</ul>
+<hr />
+<h2>&lt;a id=&quot;cleanroom&quot;&gt;&lt;/a&gt;クリーンルーム・<span class="term" tabindex="0">ワークフロー<span class="term-popup">一連の作業の流れ・手順の定義。GitHub Actionsでは自動実行の手順をこう呼ぶ</span></span></h2>
+<pre><code>[解析セッション]  rea CLI で静的解析
+      │  成果物 = 仕様メモ（疑似コード＋自然言語のみ）
+      ▼
+[機械点検]  仕様メモに逆コンパイル痕跡が無いことを grep で確認
+      ▼
+[実装セッション]  仕様メモ「だけ」を入力に別セッションで実装
+      ▼
+[検証]  黄金値テスト＋複数LLMレビュー（MLR）
+</code></pre>
+<h3>各段階のルール</h3>
+<ol>
+<li><strong>仕様メモにはデコンパイルコードを載せない。</strong> 疑似コードと自然言語のみ。未確定部分は「未解決・実装側で常識定義でよい」と明記して実装側の裁量に切り離す。</li>
+<li><strong>機械点検を必ず通す。</strong> Sleep as Androidでは、<code>invoke-</code> <code>new-instance</code> <code>@Override</code> などの smali/デコンパイル痕跡と、Java風メソッド定義を <span class="term" tabindex="0">grep<span class="term-popup">グレップ。ファイルやテキストの中から、指定したパターンを含む行を抜き出すコマンド。大量のファイルから目的の言葉を探す時の定番</span></span> して<strong>両方0件</strong>を確認した。</li>
+<li><strong>実装は別セッション。</strong> 失敗条件は「実装セッションが仕様メモ以外（APK・デコンパイルコード）を参照したこと」。</li>
+<li><strong>解析は絞り込む。</strong> 全クラス網羅ではなく、(a) 全クラス名一覧を1回取得（JADXのロードは約19.6秒/回のため回数を節約）、(b) ローカルで <code>Score</code> <code>Wake</code> 等を grep、(c) trace で呼び出し関係を辿る。Sleep as Androidは計約30呼び出しで完遂した。</li>
+</ol>
+<hr />
+<h2>&lt;a id=&quot;selection&quot;&gt;&lt;/a&gt;解析対象の選び方（3条件）</h2>
+<p>個人学習でクローンする対象は、次の3条件で選ぶ。</p>
+<ol>
+<li>行為の全てが「UI＋状態＋ローカル保存」に収まる</li>
+<li>検証が adb / エミュレータで数分〜数時間に完結する</li>
+<li>コア価値が外部サーバーや長期の実世界データではない</li>
+</ol>
+<p>除外例は睡眠アプリ型（1晩〜数日の実世界データが検証の本質で、センサー常駐の長期安定性やサーバーがコア価値になる）。</p>
+<h3>著作物・商標の線引き</h3>
+<ul>
+<li>ルールや仕組みの再現はよいが、<strong>教材本文などの著作物は自作</strong>する（例: プログラミング学習アプリの教材はサーバー配信でAPKに含まれず、自作が必須）</li>
+<li>商標名は使わない（例: 「オセロ」は商標のため「リバーシ」を使う）</li>
+</ul>
+<hr />
+<h2>&lt;a id=&quot;cases&quot;&gt;&lt;/a&gt;実績</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>対象</th>
+<th>やったこと</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-Droid.apk（動作試験）</td>
+<td><code>inspect-android-package</code></td>
+<td>11,960クラス・973リソース・ロード6.3秒で成功</td>
+</tr>
+<tr>
+<td>Sleep as Android</td>
+<td>解析→仕様メモ（243行）→別セッションでTS実装</td>
+<td>6<span class="term" tabindex="0">モジュール<span class="term-popup">コードを機能ごとに分けたファイル単位。他のファイルから読み込んで使える</span></span>・114テスト・coverage 97.27%（MLR 3ラウンド、68指摘）</td>
+</tr>
+<tr>
+<td>科学電卓（Panecal）</td>
+<td><code>rea</code> CLI（jadx-headless）で静的解析→工数見積り→実機観察で仕様確定</td>
+<td>15,283クラス（広告SDKが約8割・本体はR8難読化）。エンジン<span class="term" tabindex="0">API<span class="term-popup">Application Programming Interface（エーピーアイ）の略。あるプログラムの機能を、別のプログラムから呼び出せるようにした「窓口」</span></span>の形（式評価・演算子優先順位・高精度演算）を実測。内部は難読化で未読だが、動作は実機で観察して確定</td>
+</tr>
+<tr>
+<td>MX Player Pro</td>
+<td>個別RE判定</td>
+<td>9,966クラス。SRT字幕パーサは native method で<strong>Java側は薄いラッパのみ＝実装参考にならない</strong>。工数が大きく後回し</td>
+</tr>
+</tbody>
+</table></div>
+<h3>実績から得た教訓</h3>
+<ul>
+<li><strong>難読化されていても、全体像の判定には使える。</strong> 電卓では内部実装は読めなかったが、クラス構成・権限・エンジンAPIの形から工数を見積もれた。足りない部分は実機観察で補う。</li>
+<li><strong>仕様は観察で覆る。</strong> 電卓では、旧観察の「永続化なし」が誤りで、履歴のM式がメモリ値に再解決される挙動も実機で初めて確定した。</li>
+<li><strong><span class="term" tabindex="0">単体テスト<span class="term-popup">関数など部品単位で動作を確認するテスト。pytestはPythonの定番テスト実行道具。変更のたびに自動で回して壊れていないことを担保する</span></span>が通っても繋がっていないことがある。</strong> Sleep実装では「個別設定が本番経路に届いていない」結合欠陥がMLRで2回出た。結合経路のテストを仕様に含める。</li>
+<li><strong>native実装は逆コンパイルで読めない。</strong> Javaが薄いラッパの場合、その先は別の道具（Ghidra等）が要る。</li>
+</ul>
+<hr />
+<h2>&lt;a id=&quot;cautions&quot;&gt;&lt;/a&gt;落とし穴・運用メモ</h2>
+<ul>
+<li><strong>MCPを常時有効にしない。</strong> 207ツール・約3.4MBはコンテキストを圧迫する（github 41ツール無効化の前例と同型）。</li>
+<li><strong>ベンダー規約。</strong> AI支援のリバースエンジニアリングや<span class="term" tabindex="0">競合<span class="term-popup">複数の処理・人が同時に同じものを触って衝突すること。gitでは同時に同じファイルを編集すると競合（コンフリクト）が起きる</span></span>ベンチマークを規約で禁じる動きがある（条項の執行力は係争中）。対象アプリの規約は解析前に確認する。</li>
+<li><strong>手元に実物がない対象は解析できない。</strong> 社内ツールなどは、公開情報から仕組みを推測して自前実装する別の進め方になる。</li>
+<li><strong>解析証跡は保存する。</strong> Sleep as Androidでは全<span class="term" tabindex="0">JSON<span class="term-popup">ジェイソン。データを記述する標準的な書式の1つ。設定ファイルやデータのやり取りに広く使われ、「名前: 値」の組み合わせで書く</span></span>を <code>evidence_id</code> 付きで保存し、APKの sha256 も記録した。</li>
+</ul>
+
+        </article>
+
+        <nav class="chapter-nav-bottom">
+            
+            <a href="26-desktop-mod.html" class="nav-card prev">
+                <span class="nav-label">← 前の章</span>
+                <span class="nav-title">🔧 Claude Code Desktop 改造</span>
+            </a>
+            
+            
+            <a href="skill-catalog.html" class="nav-card next">
+                <span class="nav-label">次の章 →</span>
+                <span class="nav-title">📄 Skill カタログ</span>
+            </a>
+            
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>Claude Code Guide — <a href="https://github.com/fukukei23/claude-code-guide">GitHub</a>
+         · <a href="https://fukukei23.github.io/ssot-guide/">SSOT Guide</a>
+         · <a href="https://fukukei23.github.io/loop-engineering-guide/">Loop Engineering Guide</a>
+         · <a href="https://fukukei23.github.io/guides/">技術ガイド集</a>
+         · <a href="https://fukukei23.github.io/">fukukei23</a></p>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            themeVariables: { fontSize: '14px' }
+        });
+    </script>
+</body>
+</html>

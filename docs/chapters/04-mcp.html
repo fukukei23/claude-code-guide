@@ -211,6 +211,12 @@
             Claude Code Desktop 改造
         </a>
         
+        <a href="27-reverse-engineering.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔬</span>
+            リバースエンジニアリング
+        </a>
+        
         <a href="skill-catalog.html"
            class="sidebar-link">
             <span class="sidebar-icon">📄</span>
@@ -764,7 +770,7 @@ CONTEXT_WINDOW = 1_000_000
 <p><strong>使いどころ</strong>: フローチャート、シーケンス図、<span class="term" tabindex="0">クラス<span class="term-popup">データとその操作をひとまとめにした設計図。オブジェクト指向の基本単位</span></span>図の生成</p>
 <hr />
 <h3 id="rea">rea（外部・リバースエンジニアリング / <strong>207ツール・既定無効</strong>）</h3>
-<div class="callout callout-warn"><p>⚠️ <strong>2026-10-24 導入即日で既定無効化</strong>: <code>tools/list</code> 実測で <strong>207ツール・約3.4MB</strong> のスキーマを広告するため（github<span class="term" tabindex="0">プラグイン<span class="term-popup">本体に後から差し込んで機能を足す追加部品。Claude Codeにもプラグイン機構がある</span></span>41ツール無効化の前例を大きく超える）。登録は維持し、RE作業セッションだけ <code>/mcp enable rea</code> で有効化する。<strong>主経路はCLI直叩き</strong>（MCP無効でも同等機能・同一エンジン）: <code>REA_JADX_MCP_JAR=~/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar ~/.nvm/versions/node/v24.22.1/bin/rea &lt;command&gt;</code>。手順正典は<span class="term" tabindex="0">スキル<span class="term-popup">Claude Codeで「特定の作業手順」をパッケージ化したもの。SKILL.mdに手順を書いておくと、対応する場面でAIがその手順を読み込んで従う。経験を再利用する仕組み</span></span> <code>reverse-engineer-anything</code>。詳細: <a href="#">2026-10-24_REA-MCP導入とAndroid解析ハーネス整備</a></p></div>
+<div class="callout callout-warn"><p>⚠️ <strong>2026-10-24 導入即日で既定無効化</strong>: <code>tools/list</code> 実測で <strong>207ツール・約3.4MB</strong> のスキーマを広告するため（github<span class="term" tabindex="0">プラグイン<span class="term-popup">本体に後から差し込んで機能を足す追加部品。Claude Codeにもプラグイン機構がある</span></span>41ツール無効化の前例を大きく超える）。登録は維持し、RE作業セッションだけ <code>/mcp enable rea</code> で有効化する。<strong>主経路はCLI直叩き</strong>（MCP無効でも同等機能・同一エンジン）: <code>REA_JADX_MCP_JAR=~/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar ~/.nvm/versions/node/v24.22.1/bin/rea &lt;command&gt;</code>。手順正典は<span class="term" tabindex="0">スキル<span class="term-popup">Claude Codeで「特定の作業手順」をパッケージ化したもの。SKILL.mdに手順を書いておくと、対応する場面でAIがその手順を読み込んで従う。経験を再利用する仕組み</span></span> <code>reverse-engineer-anything</code>。<span class="term" tabindex="0">ワークフロー<span class="term-popup">一連の作業の流れ・手順の定義。GitHub Actionsでは自動実行の手順をこう呼ぶ</span></span>は <a href="27-reverse-engineering.html">27 リバースエンジニアリング</a>。詳細: <a href="#">2026-10-24_REA-MCP導入とAndroid解析ハーネス整備</a></p></div>
 <div class="table-wrapper"><table>
 <thead>
 <tr>

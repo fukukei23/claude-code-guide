@@ -319,7 +319,7 @@ Discordとの連携。
 
 ### rea（外部・リバースエンジニアリング / **207ツール・既定無効**） {#rea}
 
-> ⚠️ **2026-10-24 導入即日で既定無効化**: `tools/list` 実測で **207ツール・約3.4MB** のスキーマを広告するため（githubプラグイン41ツール無効化の前例を大きく超える）。登録は維持し、RE作業セッションだけ `/mcp enable rea` で有効化する。**主経路はCLI直叩き**（MCP無効でも同等機能・同一エンジン）: `REA_JADX_MCP_JAR=~/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar ~/.nvm/versions/node/v24.22.1/bin/rea <command>`。手順正典はスキル `reverse-engineer-anything`。詳細: [2026-10-24_REA-MCP導入とAndroid解析ハーネス整備](../../01_DECISIONS/claude-code/2026-10-24_REA-MCP導入とAndroid解析ハーネス整備.md)
+> ⚠️ **2026-10-24 導入即日で既定無効化**: `tools/list` 実測で **207ツール・約3.4MB** のスキーマを広告するため（githubプラグイン41ツール無効化の前例を大きく超える）。登録は維持し、RE作業セッションだけ `/mcp enable rea` で有効化する。**主経路はCLI直叩き**（MCP無効でも同等機能・同一エンジン）: `REA_JADX_MCP_JAR=~/.local/share/rea/android/jadx-headless-mcp-0.7.1-all.jar ~/.nvm/versions/node/v24.22.1/bin/rea <command>`。手順正典はスキル `reverse-engineer-anything`。ワークフローは [27 リバースエンジニアリング](27_リバースエンジニアリング.md)。詳細: [2026-10-24_REA-MCP導入とAndroid解析ハーネス整備](../../01_DECISIONS/claude-code/2026-10-24_REA-MCP導入とAndroid解析ハーネス整備.md)
 
 | やりたいこと | コマンド例 |
 |---|---|

@@ -211,6 +211,12 @@
             Claude Code Desktop 改造
         </a>
         
+        <a href="27-reverse-engineering.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔬</span>
+            リバースエンジニアリング
+        </a>
+        
         <a href="skill-catalog.html"
            class="sidebar-link">
             <span class="sidebar-icon">📄</span>
@@ -936,6 +942,14 @@ Claude Code がその指示に従って動作
 <li><strong>spec</strong>: <code>knowledge-base/docs/superpowers/specs/2026-09-09_ai-trending-guide-cc環境反映-design.md</code> §2-G3</li>
 <li><strong>取り入れ候補観点（2026-09-18追加）</strong>: 評価ドラフトに「設計の盗み」欄を常設——skip結論でも「既存スキルを強化する要素があるか」を列挙（具体性ゲート: リポ内機構名引用 or 既存機構名+代替理由のペア・捏造禁止）・主評価に影響しない副産物。Lite MLR観点は「一般論としての技術的有用性+コスト見合い」に限定（重複判定はホスト統合で）。同日、multi-llm-review SKILL にも「決定論プレフィルタ」節追加（静的解析をレビュー前に走らせ指摘一覧を添付・実行系ツール禁止・タイムアウト付きベストエフォート）。由来: alibaba/open-code-review評価（skip結論から3候補抽出・ふくけい指示）+5機MLRレビューで安全化（正典: 00★SYSTEM/マルチLLMレビュー/2026-09-18_SKILL設計盗み観点レビュー/）</li>
 <li><strong>adhoc評価（2026-09-19追加）</strong>: ふくけいがリポ名を明示指定した場合のみ、pending外リポを持ち込み評価として処理（Phase 1分岐+writeback <code>--adhoc</code> フラグ）。pending台帳は不変・skip時は <code>source: adhoc</code> 付きでskippedへ移動（既存レコードはskip_count増分）・keep時は評価mdセクション実在確認+RUN_ID証跡のみ。新台帳なし簡素案（spec §9実装済み・正典: 01_DECISIONS/claude-code/2026-09-19_ai-eval-adhoc評価実装.md）</li>
+</ul>
+<hr />
+<h3 id="reverse-engineer-anything"><code>reverse-engineer-anything</code>（外部スキル）</h3>
+<p><strong>REA（Reverse Engineer Anything）を使ったアプリ解析の手順書</strong>。<code>rea setup</code> が <code>~/.claude/skills/reverse-engineer-anything</code> に設置するローカルSkillで、claude.ai側のSkill検索には出ない。</p>
+<ul>
+<li><strong>呼び出し</strong>: 「このAPKを解析して」など（手順正典は当該SKILL.md）</li>
+<li><strong>主経路</strong>: <code>rea</code> CLI直叩き（MCPは既定無効）</li>
+<li><strong>詳細</strong>: <a href="27-reverse-engineering.html">27 リバースエンジニアリング</a>・<a href="04-mcp.html#rea">04 MCP rea節</a></li>
 </ul>
 <hr />
 <h2>プラグインスキルのカスタマイズ保持（skills-custom/）</h2>
