@@ -33,7 +33,6 @@ CHAPTER_MAP = {
     "10_キーバインド.md": {"slug": "10-keybindings", "title": "CLI操作・キーバインド", "icon": "🎛️", "desc": "プロンプト入力欄の編集操作 — 全選択/消去/行編集/Vim/履歴/Windows特有"},
     "22_decisions_log.md": {"slug": "22-decisions-log", "title": "決定ログ", "icon": "🧩", "desc": "設計判断の図解入り記録 — どういう考えで決めたか"},
     "14_エージェント工学の階層.md": {"slug": "14-agent-engineering-layers", "title": "エージェント工学の階層", "icon": "🏗️", "desc": "プロンプトからグラフまで5層の設計地図と自己診断"},
-    "15_公式ドキュメント索引.md": {"slug": "15-official-docs-index", "title": "公式ドキュメント索引", "icon": "📚", "desc": "公式ドキュメント364ページの1行要約と新規ページ監視"},
     "16_知識の保存先の使い分け.md": {"slug": "16-knowledge-storage", "title": "知識の保存先の使い分け", "icon": "🗂️", "desc": "どこに何を書くか"},
 }
 
@@ -47,7 +46,7 @@ OLD_SLUG_REDIRECTS = {
     "18-loop-system": "21-loop-system", "19-decisions-log": "22-decisions-log",
     "20-version-management": "23-version-management",
     "21-agent-engineering-layers": "14-agent-engineering-layers",
-    "22-official-docs-index": "15-official-docs-index",
+    "22-official-docs-index": "22", "15-official-docs-index": "22", "10": "11-glossary",
     "23": "16-knowledge-storage",
 }
 
