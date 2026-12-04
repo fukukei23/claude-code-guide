@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アプリ複製のクリーンルーム分離方式 — Claude Code Guide</title>
+    <meta name="description" content="Claude Code CLI アプリ複製のクリーンルーム分離方式の解説 — AIコーディングアシスタント完全ガイド">
+    <meta property="og:title" content="アプリ複製のクリーンルーム分離方式 — Claude Code Guide">
+    <meta property="og:description" content="Claude Code CLI アプリ複製のクリーンルーム分離方式の解説">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://fukukei23.github.io/claude-code-guide/chapters/28-app-cloning-cleanroom.html">
+    <meta property="og:image" content="https://fukukei23.github.io/claude-code-guide/assets/ogp.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+    <header class="site-header">
+        <button class="menu-toggle" aria-label="メニュー" id="menuToggle">
+            <span></span><span></span><span></span>
+        </button>
+        <a href="../index.html" class="site-title">⚡ Claude Code Guide</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="テーマ切替">
+            <span class="icon-light">☀️</span>
+            <span class="icon-dark">🌙</span>
+        </button>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html">🏠 ホーム</a>
+        </div>
+        
+        <a href="00-cheatsheet.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📋</span>
+            早見表
+        </a>
+        
+        <a href="01-basics.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🏗️</span>
+            基礎概念
+        </a>
+        
+        <a href="02-commands.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⌨️</span>
+            コマンド一覧
+        </a>
+        
+        <a href="03-skills.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🎯</span>
+            スキルシステム
+        </a>
+        
+        <a href="04-mcp.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔌</span>
+            MCPサーバー
+        </a>
+        
+        <a href="05-hooks.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🪝</span>
+            フック
+        </a>
+        
+        <a href="06-memory.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🧠</span>
+            メモリ
+        </a>
+        
+        <a href="07-agents.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🤖</span>
+            エージェント
+        </a>
+        
+        <a href="08-config.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⚙️</span>
+            設定ファイル
+        </a>
+        
+        <a href="09-integration.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔗</span>
+            統合
+        </a>
+        
+        <a href="10-keybindings.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🎛️</span>
+            CLI操作・キーバインド
+        </a>
+        
+        <a href="11-glossary.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📖</span>
+            用語集
+        </a>
+        
+        <a href="12-tips.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">💡</span>
+            現場の知見
+        </a>
+        
+        <a href="13-external-references.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔗</span>
+            外部参考資料
+        </a>
+        
+        <a href="14-agent-engineering-layers.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🏗️</span>
+            エージェント工学の階層
+        </a>
+        
+        <a href="16-knowledge-storage.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🗂️</span>
+            知識の保存先の使い分け
+        </a>
+        
+        <a href="17-dev-cycle.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔄</span>
+            dev-cycle
+        </a>
+        
+        <a href="18-glm-rate-proxy.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">⚡</span>
+            GLM Rate Proxy
+        </a>
+        
+        <a href="19-ssot-search.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            SSOTから探して
+        </a>
+        
+        <a href="19-context-savings.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">✂️</span>
+            コンテキスト節約術
+        </a>
+        
+        <a href="20-cost-optimization.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">💰</span>
+            コスト最適化
+        </a>
+        
+        <a href="21-loop-system.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔁</span>
+            ループシステム（Loop Engineering）
+        </a>
+        
+        <a href="22-decisions-log.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🧩</span>
+            決定ログ
+        </a>
+        
+        <a href="22.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            公式ドキュメント索引
+        </a>
+        
+        <a href="23-version-management.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔧</span>
+            バージョン管理
+        </a>
+        
+        <a href="24-mobile-remote.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📱</span>
+            スマホからのリモート操作
+        </a>
+        
+        <a href="25-windows-wsl.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🪟</span>
+            Windows⇔WSL 設定同期
+        </a>
+        
+        <a href="26-desktop-mod.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔧</span>
+            Claude Code Desktop 改造
+        </a>
+        
+        <a href="27-reverse-engineering.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">🔬</span>
+            リバースエンジニアリング
+        </a>
+        
+        <a href="28-app-cloning-cleanroom.html"
+           class="sidebar-link active">
+            <span class="sidebar-icon">📦</span>
+            アプリ複製のクリーンルーム分離方式
+        </a>
+        
+        <a href="skill-catalog.html"
+           class="sidebar-link">
+            <span class="sidebar-icon">📄</span>
+            Skill カタログ
+        </a>
+        
+    </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content">
+        <div class="chapter-nav-top">
+            
+            <a href="27-reverse-engineering.html" class="nav-prev">← リバースエンジニアリング</a>
+            
+            
+            <a href="skill-catalog.html" class="nav-next">Skill カタログ →</a>
+            
+        </div>
+
+        <article class="chapter-body">
+            <hr />
+<h2>title: アプリ複製のクリーンルーム分離方式
+icon: 📦
+slug: 28-app-cloning-cleanroom
+card_desc: Replica<span class="term" tabindex="0">スキル<span class="term-popup">Claude Codeで「特定の作業手順」をパッケージ化したもの。SKILL.mdに手順を書いておくと、対応する場面でAIがその手順を読み込んで従う。経験を再利用する仕組み</span></span>（11件）で既存アプリを複製する方式 — 公開情報だけから作り・解析ツール（REA）と混線させず・目的別に手法を選ぶ実務方針</h2>
+<h1>28 アプリ複製のクリーンルーム分離方式 — Replicaで複製し、REAと分離する</h1>
+<div class="callout callout-tip"><p>💡 <strong>章の核</strong>: 複製そのものは「公開情報だけ」から作る（recon方式）。解析ツール（REA）は調査と検証の別枠に置き、混線させない。</p></div>
+<div class="callout callout-info"><p>事実は2026-12-04〜05の導入記録と2回のWeb検索実測に基づく。ポリシー名・判例の状況など変わりやすい値は導入時点のもの。</p></div>
+<hr />
+<h2>&lt;a id=&quot;overview&quot;&gt;&lt;/a&gt;概要：これは何か</h2>
+<p>既存アプリの「機能と流れ」だけをまねて、コードは自前で書き、自分のアプリを作るための方式です。道具は <strong>Replicaスキル</strong>（11件のスキルパック・MIT）です。</p>
+<p><a href="https://github.com/Jakeschincariol/replica-skill">Replica</a> は「recon → architect → design → build → backend → test → diff → entrepreneur → brand → launch → deploy」の11段階で複製開発を担います。各スキルが <code>replica/</code> フォルダに成果物（recon.md・features.csv・screens 等）を書き、次のスキルがそれを読む単方向の連鎖です。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>道具</th>
+<th>正体</th>
+<th>位置づけ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plugin <code>replica-skill</code></td>
+<td>marketplace経由で導入（1.0.0・11 skills・<span class="term" tabindex="0">Hook<span class="term-popup">Claude Codeの特定のタイミング（ツール実行前後・セッション開始時等）で自動処理を差し込む仕組み。「保存前にチェック」「終了時に記録」等を機械的に強制できる</span></span>s 0・<span class="term" tabindex="0">MCP<span class="term-popup">Model Context Protocol（エムシーピー）の略。AIに外部ツール（検索・GitHub・データベース等）を繋ぐための共通接続規格。USBのような「差せば繋がる」仕組みでAIの能力を拡張する</span></span> 0）</td>
+<td>複製フロー本体</td>
+</tr>
+<tr>
+<td><code>/replica-recon</code></td>
+<td>公開情報から機能マップを作る</td>
+<td>複製の出発点（必須）</td>
+</tr>
+<tr>
+<td><code>/replica-diff</code></td>
+<td>本家との突合（parity.py + imgdiff.py）</td>
+<td>品質検証</td>
+</tr>
+<tr>
+<td><code>/replica-entrepreneur</code></td>
+<td>本家レビューを読んで不満を直す</td>
+<td>差別化設計</td>
+</tr>
+<tr>
+<td>Skill <code>reverse-engineer-anything</code>（REA）</td>
+<td><a href="27-reverse-engineering.html">27章</a>の解析ツール群</td>
+<td><strong>調査/検証の別枠（混線禁止）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p>⚠ Replicaは「複製」といっても、コード・ロゴ・名前・コンテンツはまねしません。まねるのは機能と使い方の流れだけ。reconスキル自体に、他人のアカウントへのログイン禁止・スクレイピング禁止・デ<span class="term" tabindex="0">コンパイル<span class="term-popup">人が読むソースコードを、コンピュータが実行できる形式に変換すること</span></span>禁止・利用規約確認の規則が明記されています。</p></div>
+<hr />
+<h2>&lt;a id=&quot;install&quot;&gt;&lt;/a&gt;導入方法</h2>
+<pre><code class="language-bash">claude plugin marketplace add Jakeschincariol/replica-skill
+claude plugin install replica-skill@replica-skill
+</code></pre>
+<ul>
+<li>名前空間付きで呼ぶ（例: <code>/replica-skill:replica-recon</code>）ので <code>~/.claude/skills/</code> 直下の既存スキルと衝突しない</li>
+<li>導入実測: Skills 11・Agents 0・Hooks 0・MCP 0（install時に何も走らない）・常駐コスト約1,400<span class="term" tabindex="0">トークン<span class="term-popup">AIにとっての「文字数」のようなもの。AIは文章をトークンという小片に区切って処理する。課金や入力上限（コンテキストウィンドウ）はこの単位で数えられる</span></span>/<span class="term" tabindex="0">セッション<span class="term-popup">Claude Codeの1回の対話単位。起動から終了までの会話と作業状態のこと。長く使うと内容が混ざるため、トピックの区切りで新セッションに引き継ぐ運用をする</span></span></li>
+<li>外すときは <code>claude plugin uninstall replica-skill</code> で手軽に取り外せる</li>
+</ul>
+<div class="callout callout-tip"><p>💡 導入前には必ず中身を点検する。この導入では、リポを検査用<span class="term" tabindex="0">ディレクトリ<span class="term-popup">フォルダのこと。ファイルを階層的に整理する入れ物。Linux系ではフォルダをディレクトリと呼ぶのが普通</span></span>にクローンして全<span class="term" tabindex="0">スクリプト<span class="term-popup">自動実行できる小さなプログラム。手順を書いたテキストファイルの形をしている</span></span>の機械スキャン（外部通信・<span class="term" tabindex="0">プロセス<span class="term-popup">動いているプログラム1つ1つの実体。番号（PID）で管理される</span></span>実行・破壊操作・難読化・<span class="term" tabindex="0">hook<span class="term-popup">Claude Codeの特定のタイミング（ツール実行前後・セッション開始時等）で自動処理を差し込む仕組み。「保存前にチェック」「終了時に記録」等を機械的に強制できる</span></span>s登録）を実施し、全項目ゼロを確認してから入れた。点検記録はSSOTの評価ファイルに残っている。</p></div>
+<hr />
+<h2>&lt;a id=&quot;separation&quot;&gt;&lt;/a&gt;分離方式の核心：reconとREAは相互排他</h2>
+<p>recon（Replica）とREA（27章）は、同じ「リバースエンジニアリング」でも見る方向が正反対です。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th></th>
+<th>recon（Replica）</th>
+<th>REA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>見る方向</td>
+<td><strong>外から眺める</strong>: 公開ページ・スクショ・ヘルプ文書・自分のアカウント操作</td>
+<td><strong>中身を開ける</strong>: APK逆コンパイル・JS解析・ネットワークキャプチャ</td>
+</tr>
+<tr>
+<td>明示ルール</td>
+<td>JSバンドルの読解・デコンパイル・ネットワーク記録を<strong>禁止</strong>（recon SKILL.md内の規則）</td>
+<td>まさにその禁止をやるための道具箱（Evidence証拠主義）</td>
+</tr>
+<tr>
+<td>役割</td>
+<td>複製そのものを作る</td>
+<td>フィージビリティ調査・挙動比較・自作アプリの品質調査</td>
+</tr>
+</tbody>
+</table></div>
+<p>reconのクリーンルーム規則は「デコンパイルしない」ことを前提に成り立っているため、<strong>1つの複製の流れの中に両方を混ぜることはできない</strong>。分離した2つの流れとして組み合わせます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>層</th>
+<th>担当</th>
+<th>クリーンルーム純度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>複製そのもの（収益化・公開するもの）</td>
+<td>recon方式のみ</td>
+<td><strong>維持必須</strong></td>
+</tr>
+<tr>
+<td>フィージビリティ調査（何で作られているか・難所はどこか）</td>
+<td>REA</td>
+<td>ここで見た情報はrecon.mdに書かない</td>
+</tr>
+<tr>
+<td>挙動比較・検証（複製後の突合）</td>
+<td>replica-diff + 実機操作の観察</td>
+<td>観察はクリーンルームに抵触しない</td>
+</tr>
+<tr>
+<td>学習・非公開の複製</td>
+<td>REA併用可</td>
+<td>純度不要なので自由</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><p>💡 実機での挙動観察は精度の大部分をカバーできる。電卓アプリの本家突合では、REAを使わず実機操作とスクショ比較だけで乖離3件を発見できた。</p></div>
+<hr />
+<h2>&lt;a id=&quot;session-split&quot;&gt;&lt;/a&gt;セッション分離の実務</h2>
+<p>クリーンルーム<span class="term" tabindex="0">実装<span class="term-popup">設計や仕様を、実際に動くコードに作り込むこと。「実装済み」＝コードとして完成している状態</span></span>の本式は「解析班と実装班を物理的に分離する」方式です。セッション単位で再現できます。</p>
+<pre><code>[解析セッション]  /replica-recon で公開情報を整理
+      │  成果物 = replica/recon.md + features.csv + screens/（仕様メモだけ）
+      ▼
+[実装セッション]  新規セッションを開き、仕様メモだけを読んで build
+      │  REA情報は持ち込まない
+      ▼
+[検証セッション]  /replica-diff でパリティ突合（スコア + 差分PNG）
+</code></pre>
+<p><strong>混線事故の防止ルール:</strong></p>
+<ul>
+<li>REAで調べた情報は、複製セッションとは<strong>別セッション・別ファイル</strong>（調査ノート）に置く</li>
+<li>recon.md（<span class="term" tabindex="0">仕様<span class="term-popup">「どう動くべきか」の取り決め。仕様書＝要件と動作の定義を書いた文書</span></span>書）にREA由来の情報を書くと、「コードを見ずに作った」という純度が失われる</li>
+<li>一度混ざると純度は取り戻せないので、書く前に出所を確認する癖をつける</li>
+</ul>
+<hr />
+<h2>&lt;a id=&quot;purpose&quot;&gt;&lt;/a&gt;目的別の方式選択</h2>
+<p>複製の目的によって、使うべき方式が変わります（2026年12月時点の結論）。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>複製の目的</th>
+<th>方式</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>収益化・ストア公開するもの</strong></td>
+<td><strong>分離（クリーンルーム）</strong></td>
+<td>法的証明のためではなく・ストア審査を通すため（後述）・差別化設計を強制される</td>
+</tr>
+<tr>
+<td><strong>学習・調査・非公開の複製</strong></td>
+<td>REA併用可</td>
+<td>純度不要・精度と速度が有利</td>
+</tr>
+<tr>
+<td><strong>就活アピール用</strong></td>
+<td>分離</td>
+<td>「元コードを開かずにパリティN%」という技術ストーリーが立つ</td>
+</tr>
+</tbody>
+</table></div>
+<p>entrepreneur スキル（本家レビューを読んで不満を直す）は、収益化複製の差別化設計に直接効きます。「本家の不満を直した自分のアプリ」は審査の複製reject対策にもなる方向です。</p>
+<hr />
+<h2>&lt;a id=&quot;legal&quot;&gt;&lt;/a&gt;2026年12月時点の現実と法的ゲート</h2>
+<h3>実態の2回Web検索による確認</h3>
+<ul>
+<li><strong>裁判（法的執行）の実効性は低い</strong>: クローンアプリを直接被告とした訴訟の主要な成立例は確認できず・AI学習データ利用の訴訟（Copilot訴訟）も権利者が控訴審で敗訴</li>
+<li><strong>本当の壁はストア審査</strong>: Appleはガイドライン4.3（スパム/複製アプリ）でクローンを明示拒否対象にしており、Appleの全体reject率は約36%。Google Playのimpersonationポリシーはブランド所有者の承諾書があっても「外見上の類似」で拒否される事例が複数報告されている</li>
+<li><strong>審査はコードを見ない</strong>: 出来栄えの類似性だけで判定される。「コードを見ていない証明」は審査に無関係</li>
+<li><strong>完全AI生成コンテンツは米国法で著作権保護されない</strong>: 「機械の作品」扱い。自分が作った複製アプリを他者に丸ごとコピーされたとき、自分も守れない</li>
+</ul>
+<p>この構造から、クリーンルーム方式の残存価値は「法的証明」ではなく**「差別化設計を強制する仕組み」**にあります。分離していると「元アプリに引きずられない自分の設計」になり、それが審査通過と収益競争力の両方になる。また人間の創作的貢献（仕様書設計・自前の設計判断）が残るため、自分の複製物の保護可能性も上がります。</p>
+<h3>複製対象ごとの法的ゲート（4項目・最終判断は人間）</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>ゲート</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>利用規約</td>
+<td>複製対象アプリの規約に「<span class="term" tabindex="0">競合<span class="term-popup">複数の処理・人が同時に同じものを触って衝突すること。gitでは同時に同じファイルを編集すると競合（コンフリクト）が起きる</span></span>構築禁止」条項がないか（reconスキルも確認を指示）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>商標</td>
+<td>名前・ロゴは必ず独自（brandスキルの担当領域・「〜風」も紛らわしければNG）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ストア審査</td>
+<td>Apple 4.3 / Play impersonation は「コピー感」で落とす・entrepreneurで見つけた不満修正の差別化が防御にもなる</td>
+</tr>
+<tr>
+<td>4</td>
+<td>副業規制</td>
+<td>収益化は所得として発覚しうる・自分の勤務形態の規制との両立を確認</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-danger"><p>重要 著作権自体はクリーンルーム（コード自前・recon規則遵守）で抑えられるが、上記4つは別問題。複製対象を決めたときに毎回通す。</p></div>
+<hr />
+<h2>&lt;a id=&quot;related&quot;&gt;&lt;/a&gt;関連章</h2>
+<ul>
+<li><a href="27-reverse-engineering.html">27 リバースエンジニアリング</a> — REAの使い方とクリーンルーム基本（解析班/実装班分離の原型）</li>
+<li><a href="03-skills.html">03 スキルシステム</a> — スキルの位置づけ</li>
+<li><a href="24-mobile-remote.html">24 スマホからのリモート操作</a> — 実機観察の運用</li>
+</ul>
+
+        </article>
+
+        <nav class="chapter-nav-bottom">
+            
+            <a href="27-reverse-engineering.html" class="nav-card prev">
+                <span class="nav-label">← 前の章</span>
+                <span class="nav-title">🔬 リバースエンジニアリング</span>
+            </a>
+            
+            
+            <a href="skill-catalog.html" class="nav-card next">
+                <span class="nav-label">次の章 →</span>
+                <span class="nav-title">📄 Skill カタログ</span>
+            </a>
+            
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <p>Claude Code Guide — <a href="https://github.com/fukukei23/claude-code-guide">GitHub</a>
+         · <a href="https://fukukei23.github.io/ssot-guide/">SSOT Guide</a>
+         · <a href="https://fukukei23.github.io/loop-engineering-guide/">Loop Engineering Guide</a>
+         · <a href="https://fukukei23.github.io/guides/">技術ガイド集</a>
+         · <a href="https://fukukei23.github.io/">fukukei23</a></p>
+    </footer>
+
+    <script src="../assets/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+            themeVariables: { fontSize: '14px' }
+        });
+    </script>
+</body>
+</html>
