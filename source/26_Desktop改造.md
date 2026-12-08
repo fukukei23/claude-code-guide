@@ -45,6 +45,48 @@ Claude Desktopアプリはサードパーティ推論（third-party inference・
 
 ---
 
+## Codeタブの実行実体 — セッションはどこで動くか
+
+> 最終更新: 2026-12-08 | 公式ドキュメント照合済み（[Claude Code Desktop in WSL](https://code.claude.com/docs/en/desktop-wsl)）
+
+**結論**: 環境セレクタで **WSL 配下のディストリビューション** を選んだ Code タブのセッションは、**Windows 上ではなくディストリビューション内で実行される**。
+
+公式ドキュメント（Claude Code Desktop in WSL）の記載:
+
+> On Windows, the Code tab can run a session inside a WSL 2 distribution instead of on Windows itself. **The session's Claude Code process, its tools, and git all execute inside the distribution**, using its Linux toolchain and native Linux paths.
+
+（概訳: Code タブは WSL 2 ディストリビューション内でセッションを実行できる。セッションの Claude Code プロセス・ツール・git はすべてディストリ内で動く）
+
+### 2026-12-08 実測（WSL 環境の Code タブ）
+
+プロセス系統（`ps` 実測・ユーザー名はマスク）:
+
+```text
+今動いているシェル（bash）
+  ↑ 親  ~/.claude/remote/ccd-cli/2.1.335-<hash>  --output-format stream-json ...   ← Claude Code 本体（Desktop 配布の専用ビルド）
+  ↑ 親  ~/.claude/remote/srv/<hash>/server --serve --socket .../rpc.sock          ← Desktop アプリの WSL 内サーバー
+  ↑ 親  /init（WSL2）
+```
+
+| 項目 | 実測値 |
+|---|---|
+| バイナリ形式 | ELF 64-bit LSB executable, x86-64, for GNU/Linux（Windows の PE ではない） |
+| セッション本体のバージョン | `2.1.335 (Claude Code)`（Desktop 配布の専用ビルド） |
+| 通常の `claude` コマンド | `2.1.323 (Claude Code)`（`~/bin/claude`・**別ビルド**） |
+| カーネル | `Linux version 6.6.87.2-microsoft-standard-WSL2` |
+| 起動フラグ | `--output-format stream-json --verbose --input-format stream-json`（ヘッドレス・アプリへ JSON 送信） |
+
+**ポイント**: Code タブ（WSL 環境）で動く本体は、ターミナルで打つ `claude`（通常 CLI）と **バージョンが異なる別バイナリ**。`--version` の「Claude Code」表示だけでは区別できない。
+
+### 環境セレクタとラベルの読み方
+
+- 環境セレクタ（プロンプトボックス下）には WSL ディストリビューション（Linux ホーム）と Windows 側が並ぶ。選んだ側のホーム・パス・ツールチェーンでセッションが動く
+- タブ左下の「&lt;PC名&gt; · Gateway」はホスト側の接続表示であり、**セッションの実行環境は環境セレクタの選択で決まる**（2026-12-08 時点の観測）
+
+### 知見: durable cron（全セッション一斉発火）との相性
+
+durable cron は全並行セッションに一斉発火する。発火を受け取ったセッションが CLI 側だと Desktop 用のセッション管理ツール（`ccd_session_mgmt` 系）が注入されないため、「ツール不在 → 安全 SKIP」になる（2026-12-06 session-triage cron 実測: 成功 1 回・SKIP 49 回連続）。Desktop 用ツールを要する定期ジョブは、**Desktop 側タブが開いてアイドルの時に発火を受け取れるか** が運用の分かれ目になる。
+
 ## 接続の仕組み
 
 ### 設定ファイルを開く
