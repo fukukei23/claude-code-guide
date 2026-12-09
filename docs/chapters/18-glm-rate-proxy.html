@@ -545,10 +545,25 @@ curl -s http://127.0.0.1:8787/proxy/status
 grep ANTHROPIC_BASE_URL ~/.claude/settings.json
 </code></pre>
 <p><strong>解決:</strong></p>
-<pre><code class="language-bash"># プロキシを再起動
-pkill -f glm_rate_proxy
-bash ~/.claude/scripts/llm/start-glm-proxy.sh
+<pre><code class="language-bash"># プロキシを再起動（systemd統一・直接killは禁止）
+systemctl --user restart glm-rate-proxy
 </code></pre>
+<div class="callout callout-warn"><p>⚠️ 再起動は全Claude Code<span class="term" tabindex="0">セッション<span class="term-popup">Claude Codeの1回の対話単位。起動から終了までの会話と作業状態のこと。長く使うと内容が混ざるため、トピックの区切りで新セッションに引き継ぐ運用をする</span></span>（並行含む）を数秒〜十数秒停止させる。実行前に必ず承認を得ること。</p></div>
+<hr />
+<h3>❌ 非stream応答が HTTP 500 になる（2026-12-09 実害・恒久対策済）</h3>
+<p><strong>原因:</strong> 上流応答の <code>body</code> が <code>None</code> のときに <code>bytes(None)</code> で <code>TypeError</code>、または混入書き換え（<code>_rewrite_if_corrupted</code>）が <code>content: null</code> の <code>None</code> を走査して <code>TypeError</code>。<strong>使用量計上・言語補正という「非破壊であるべき処理」の<span class="term" tabindex="0">例外<span class="term-popup">プログラムの実行中に起きた異常のこと、とその知らせ。例外を捕まえて処理（ハンドリング）しないと、その場でプログラムが止まる</span></span>が、応答全体を落としていた。</strong></p>
+<p><strong>対策（claude-config <code>93cb56c</code>）:</strong> 全応答経路（主経路・429経路・peak_block経路・upstream_error経路・last_resort）を <strong>fail-open</strong> 化。上流の応答は失敗時も必ずそのままクライアントへ届く。<span class="term" tabindex="0">回帰テスト<span class="term-popup">変更後に「以前動いていた機能が壊れていないか」を確認するテスト。直したつもりが別の場所を壊す事故の防止</span></span>は <code>tests/test_fail_open.py</code>（31件）。</p>
+<p><strong>確認:</strong></p>
+<pre><code class="language-bash"># 後処理の失敗は警告ログに残る（無音で隠さない設計）
+journalctl --user -u glm-rate-proxy --since &quot;1 hour ago&quot; \
+  | grep -E &quot;post-processing failed|_safe_body|lang_fix failed&quot;
+</code></pre>
+<p><strong>設計原則（この事故から学んだこと）:</strong></p>
+<ul>
+<li><strong>非破壊処理は本体を落とさない。</strong> 使用量計上・言語補正・ログ記録は「失敗しても応答を通す」のが絶対原則</li>
+<li><strong>fail-open は「無音で握りつぶす」ことではない。</strong> 必ず警告ログに痕跡を残す。さもないと本物の<span class="term" tabindex="0">バグ<span class="term-popup">プログラムの不具合。意図しない動きを引き起こすコードの欠陥</span></span>が隠れる</li>
+<li><strong>主経路だけ直しても穴は残る。</strong> 今回の事故が実際に踏んだのは peak_block のフォールバック経路だった。全経路を機械的に洗い出す（<code>grep -n 'resp\[&quot;body&quot;\]'</code>）</li>
+</ul>
 <hr />
 <h3>❌ 応答が遅い・ハングする</h3>
 <p><strong>原因候補:</strong></p>
@@ -682,7 +697,7 @@ PYTHONPATH=src python3 -m glm_rate_proxy
 <h3>いつ使うか</h3>
 <p>「なんか遅い・エラーが出る・フォールバックしない」と思ったら、原因を自分で追わずこのスキルを最初に使う。</p>
 <h3>使い方</h3>
-<p>CLI<span class="term" tabindex="0">セッション<span class="term-popup">Claude Codeの1回の対話単位。起動から終了までの会話と作業状態のこと。長く使うと内容が混ざるため、トピックの区切りで新セッションに引き継ぐ運用をする</span></span>内で以下のいずれかを言うとトリガーされる：</p>
+<p>CLIセッション内で以下のいずれかを言うとトリガーされる：</p>
 <pre><code>/proxy-doctor
 プロキシ直して
 GLMが使えない

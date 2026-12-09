@@ -181,6 +181,61 @@ durable cron は全並行セッションに一斉発火する。発火を受け�
 
 ---
 
+## 🚨 PC再起動後に使えなくなった時の切り分け（2026-12-09 実測）
+
+2026-12-09、PC電源断→再起動後に Code タブが全面停止した。原因は**単一ではなく4層が順に表面化**した複合事故だった。「起動して初めて気づく」系統なので、**再起動後に使えなくなったらまずこの4層を疑う**。
+
+### 4層と症状
+
+| 層 | 症状（アプリログの表記） | 原因 | 対処 |
+|---|---|---|---|
+| 1 | `isn't listed` / `startup failure reason managed_settings_invalid` | 3P設定の `inferenceModels` に既定モデルが無い | `Claude-3p/configLibrary/*.json` の `inferenceModels` に使うモデル名を追加 |
+| 2 | `Failed to parse settings file settings.json (SyntaxError)` | Windows側 `C:\Users\<user>\.claude\settings.json` に **UTF-8 BOM** | BOMなしで保存し直す（メモ帳はBOM付きUTF-8で保存することがある） |
+| 3（主因） | `startup failure reason managed_settings_invalid` | WSL の ccd-cli が `C:\Program Files\ClaudeCode\managed-settings.json` を `stat` して EIO → **fail-close** | アプリを最新版へ更新（ccd-cli 2.1.337 で解消）。**ファイルを置く回避策は不可**（下記参照） |
+| 4 | アプリの Gateway テストが「プロバイダーがテストリクエストを拒否」 | GLM Rate Proxy が `POST /v1/messages` で HTTP 500 | 18章のトラブルシューティング参照（2026-12-09に fail-open 化済み） |
+
+### ⚠️ 最大の落とし穴：管理ポリシーは「置いても置かなくても詰む」
+
+```
+ファイルが無い → WSL の ccd-cli が stat で EIO → managed_settings_refused で終了
+ファイルを置く → アプリの wslPolicyGate が「cli-file-present」で WSL セッションを拒否
+```
+
+ログには `[wslPolicyGate] denying WSL session (cli-file-present): CLI managed-settings.json exists at C:\Program Files\ClaudeCode\managed-settings.json` と出る。**「エラーを消そうとしてファイルを置く」のは逆効果**で、アプリを更新するのが正規の解決。
+
+### 一次切り分けの手順
+
+```powershell
+# 1. アプリのバージョン（18.57950.1 以降か）
+Get-AppxPackage -Name Claude | Select-Object -First 1 -ExpandProperty Version
+```
+
+```bash
+# 2. 環境ピッカーが「yn4416」になっているか（UIで確認）
+# 3. プロキシが生きているか
+curl -s http://localhost:8787/proxy/status
+# 4. アプリログに起動失敗が出ていないか
+tail -2000 "/mnt/c/Users/yn441/AppData/Local/Claude-3p/logs/main.log" \
+  | grep -E 'startup failure reason|wslPolicyGate|Failed to parse settings'
+```
+
+### 恒久対策：再起動後の健全性を自動チェックする
+
+`cc-boot-health.sh`（claude-config `scripts/bin/`）が **再起動直後と15分毎**に上記4層＋プロキシ稼働を機械検査し、**異常がある時だけ Discord へ通知**する（正常時は沈黙）。
+
+```bash
+# 手動で確認（通知なし）
+bash ~/projects/claude-config/scripts/bin/cc-boot-health.sh --dry --json
+# 異常時のみ通知（本番・cron から実行されるものと同じ）
+bash ~/projects/claude-config/scripts/bin/cc-boot-health.sh
+```
+
+検査6項目：①`glm-rate-proxy.service` が active ②`/proxy/status` の応答と `zai_configured` ③`managed-settings.json` の**不在** ④Windows側 `settings.json` の BOM ⑤ccd-cli が既知の欠陥版（2.1.334/335）でないか ⑥アプリログの起動失敗語彙（最後の成功記録より後ろの失敗のみ）。
+
+> 環境ピッカーで **「yn4416 2」を選ぶと旧失敗状態が残る** 事象が同日観測された（根本原因未特定）。新規セッションは **「yn4416」** を選ぶのが確実。
+
+---
+
 ## 💡 やさしい補足（初心者向け）
 
 - **設定は「回線の乗り換え手続き」のようなもの**: Gatewayへ乗り換えるのは選択肢から選ぶだけ。でも「元の回線（サブスク）に戻す」だけのボタンは用意されていないので、設定を丸ごと消す＝解約手続きが正規ルート

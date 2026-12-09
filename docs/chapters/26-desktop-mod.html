@@ -461,6 +461,71 @@ card_desc: サードパーティ推論（3Pモード）でDesktopアプリの推
 <li>公式ドキュメント: https://claude.com/docs/third-party/claude-desktop/ （overview / configuration / in-app-configuration / claude-api）</li>
 </ul>
 <hr />
+<h2>🚨 PC再起動後に使えなくなった時の切り分け（2026-12-09 実測）</h2>
+<p>2026-12-09、PC電源断→再起動後に Code タブが全面停止した。原因は<strong>単一ではなく4層が順に表面化</strong>した複合事故だった。「起動して初めて気づく」系統なので、<strong>再起動後に使えなくなったらまずこの4層を疑う</strong>。</p>
+<h3>4層と症状</h3>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>層</th>
+<th>症状（アプリログの表記）</th>
+<th>原因</th>
+<th>対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>isn't listed</code> / <code>startup failure reason managed_settings_invalid</code></td>
+<td>3P設定の <code>inferenceModels</code> に既定モデルが無い</td>
+<td><code>Claude-3p/configLibrary/*.json</code> の <code>inferenceModels</code> に使うモデル名を追加</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>Failed to parse settings file settings.json (SyntaxError)</code></td>
+<td>Windows側 <code>C:\Users\&lt;user&gt;\.claude\settings.json</code> に <strong>UTF-8 BOM</strong></td>
+<td>BOMなしで保存し直す（メモ帳はBOM付きUTF-8で保存することがある）</td>
+</tr>
+<tr>
+<td>3（主因）</td>
+<td><code>startup failure reason managed_settings_invalid</code></td>
+<td>WSL の ccd-cli が <code>C:\Program Files\ClaudeCode\managed-settings.json</code> を <code>stat</code> して EIO → <strong>fail-close</strong></td>
+<td>アプリを最新版へ更新（ccd-cli 2.1.337 で解消）。<strong>ファイルを置く回避策は不可</strong>（下記参照）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>アプリの Gateway テストが「プロバイダーがテストリクエストを拒否」</td>
+<td>GLM Rate Proxy が <code>POST /v1/messages</code> で <span class="term" tabindex="0">HTTP<span class="term-popup">エイチティーティーピー。Webの通信で使われる基本的な約束事（プロトコル）。ブラウザとサーバー、プログラム同士のやり取りの共通言語</span></span> 500</td>
+<td>18章のトラブルシューティング参照（2026-12-09に fail-open 化済み）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>⚠️ 最大の落とし穴：管理ポリシーは「置いても置かなくても詰む」</h3>
+<pre><code>ファイルが無い → WSL の ccd-cli が stat で EIO → managed_settings_refused で終了
+ファイルを置く → アプリの wslPolicyGate が「cli-file-present」で WSL セッションを拒否
+</code></pre>
+<p>ログには <code>[wslPolicyGate] denying WSL session (cli-file-present): CLI managed-settings.json exists at C:\Program Files\ClaudeCode\managed-settings.json</code> と出る。<strong>「エラーを消そうとしてファイルを置く」のは逆効果</strong>で、アプリを更新するのが正規の解決。</p>
+<h3>一次切り分けの手順</h3>
+<pre><code class="language-powershell"># 1. アプリのバージョン（18.57950.1 以降か）
+Get-AppxPackage -Name Claude | Select-Object -First 1 -ExpandProperty Version
+</code></pre>
+<pre><code class="language-bash"># 2. 環境ピッカーが「&lt;USER&gt;」になっているか（UIで確認）
+# 3. プロキシが生きているか
+curl -s http://localhost:8787/proxy/status
+# 4. アプリログに起動失敗が出ていないか
+tail -2000 &quot;/mnt/c/Users/yn441/AppData/Local/Claude-3p/logs/main.log&quot; \
+  | grep -E 'startup failure reason|wslPolicyGate|Failed to parse settings'
+</code></pre>
+<h3>恒久対策：再起動後の健全性を自動チェックする</h3>
+<p><code>cc-boot-health.sh</code>（claude-config <code>scripts/bin/</code>）が <strong>再起動直後と15分毎</strong>に上記4層＋プロキシ稼働を機械検査し、<strong>異常がある時だけ Discord へ通知</strong>する（正常時は沈黙）。</p>
+<pre><code class="language-bash"># 手動で確認（通知なし）
+bash ~/projects/claude-config/scripts/bin/cc-boot-health.sh --dry --json
+# 異常時のみ通知（本番・cron から実行されるものと同じ）
+bash ~/projects/claude-config/scripts/bin/cc-boot-health.sh
+</code></pre>
+<p>検査6項目：①<code>glm-rate-proxy.service</code> が active ②<code>/proxy/status</code> の応答と <code>zai_configured</code> ③<code>managed-settings.json</code> の<strong>不在</strong> ④Windows側 <code>settings.json</code> の BOM ⑤ccd-cli が既知の欠陥版（2.1.334/335）でないか ⑥アプリログの起動失敗語彙（最後の成功記録より後ろの失敗のみ）。</p>
+<div class="callout callout-info"><p>環境ピッカーで <strong>「&lt;USER&gt; 2」を選ぶと旧失敗状態が残る</strong> 事象が同日観測された（根本原因未特定）。新規セッションは <strong>「&lt;USER&gt;」</strong> を選ぶのが確実。</p></div>
+<hr />
 <h2>💡 やさしい補足（初心者向け）</h2>
 <ul>
 <li><strong>設定は「回線の乗り換え手続き」のようなもの</strong>: Gatewayへ乗り換えるのは選択肢から選ぶだけ。でも「元の回線（サブスク）に戻す」だけのボタンは用意されていないので、設定を丸ごと消す＝解約手続きが正規ルート</li>

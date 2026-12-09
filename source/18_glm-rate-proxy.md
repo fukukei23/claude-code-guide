@@ -281,10 +281,31 @@ grep ANTHROPIC_BASE_URL ~/.claude/settings.json
 
 **解決:**
 ```bash
-# プロキシを再起動
-pkill -f glm_rate_proxy
-bash ~/.claude/scripts/llm/start-glm-proxy.sh
+# プロキシを再起動（systemd統一・直接killは禁止）
+systemctl --user restart glm-rate-proxy
 ```
+
+> ⚠️ 再起動は全Claude Codeセッション（並行含む）を数秒〜十数秒停止させる。実行前に必ず承認を得ること。
+
+---
+
+### ❌ 非stream応答が HTTP 500 になる（2026-12-09 実害・恒久対策済）
+
+**原因:** 上流応答の `body` が `None` のときに `bytes(None)` で `TypeError`、または混入書き換え（`_rewrite_if_corrupted`）が `content: null` の `None` を走査して `TypeError`。**使用量計上・言語補正という「非破壊であるべき処理」の例外が、応答全体を落としていた。**
+
+**対策（claude-config `93cb56c`）:** 全応答経路（主経路・429経路・peak_block経路・upstream_error経路・last_resort）を **fail-open** 化。上流の応答は失敗時も必ずそのままクライアントへ届く。回帰テストは `tests/test_fail_open.py`（31件）。
+
+**確認:**
+```bash
+# 後処理の失敗は警告ログに残る（無音で隠さない設計）
+journalctl --user -u glm-rate-proxy --since "1 hour ago" \
+  | grep -E "post-processing failed|_safe_body|lang_fix failed"
+```
+
+**設計原則（この事故から学んだこと）:**
+- **非破壊処理は本体を落とさない。** 使用量計上・言語補正・ログ記録は「失敗しても応答を通す」のが絶対原則
+- **fail-open は「無音で握りつぶす」ことではない。** 必ず警告ログに痕跡を残す。さもないと本物のバグが隠れる
+- **主経路だけ直しても穴は残る。** 今回の事故が実際に踏んだのは peak_block のフォールバック経路だった。全経路を機械的に洗い出す（`grep -n 'resp\["body"\]'`）
 
 ---
 
