@@ -231,7 +231,7 @@
         </div>
 
         <article class="chapter-body">
-            <h1>22 公式ドキュメント索引 — 496ページの1行要約と新規ページ監視</h1>
+            <h1>22 公式ドキュメント索引 — 527ページの1行要約と新規ページ監視</h1>
 <div class="callout callout-info"><p>Anthropic公式ドキュメントのうち Claude Code 全ページと platform 側のLLM工学関連
 セクションを一括要約した索引。毎日の監視<span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>が公式サイトの新規ページを検出し、
 この章へ自動追記する。</p></div>
@@ -243,10 +243,10 @@
 <li><strong>層の対応は第21章</strong> — <span class="term" tabindex="0">プロンプト<span class="term-popup">AIに渡す指示文のこと。「この機能を作って」「この文を直して」等</span></span>〜グラフの5層のどれに効くページかは
 <a href="21-agent-engineering-layers.html">第21章 <span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>工学の階層</a> で俯瞰できる</li>
 </ol>
-<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>253ページ</strong>（言語別索引11件は対象外）+
-<code>platform.claude.com</code> のLLM工学関連7セクション <strong>243ページ</strong>
+<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>256ページ</strong>（言語別索引11件は対象外）+
+<code>platform.claude.com</code> のLLM工学関連7セクション <strong>271ページ</strong>
 （<span class="term" tabindex="0">API<span class="term-popup">Application Programming Interface（エーピーアイ）の略。あるプログラムの機能を、別のプログラムから呼び出せるようにした「窓口」</span></span>リファレンス等の機械生成ページは対象外）。
-合計 <strong>496ページ</strong>・最終更新 2026-12-09。</p>
+合計 <strong>527ページ</strong>・最終更新 2026-12-10。</p>
 <h2>新規ページ監視の仕組み</h2>
 <p>公式ドキュメントは <code>llms.txt</code>（全ページの機械可読索引）を公開している。
 監視cronが毎日この索引を取得して既知URLリストと<span class="term" tabindex="0">差分<span class="term-popup">変更前後の違い。git diffのように「何がどう変わったか」を示すもの</span></span>を取り、新規ページを検出すると:</p>
@@ -260,7 +260,7 @@
 <hr />
 <h2>Claude Code 公式（code.claude.com・全ページ）</h2>
 <h3>基本・概要・始め方</h3>
-<p><strong>166ページ</strong></p>
+<p><strong>169ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -912,6 +912,18 @@
 <tr>
 <td><a href="https://code.claude.com/docs/en/voice-dictation">音声ディクテーション</a></td>
 <td>CLIでプロンプトを音声入力する機能の使い方・要件・設定方法を解説</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/vs-code-guide">VS Code拡張機能を使用する</a></td>
+<td>VS CodeでClaudeと会話し、ファイル添付、モデル切替、セッション管理、ツール連携を行う方法。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/vs-code-settings">VS Code拡張機能の設定とショートカット</a></td>
+<td>VS Code拡張機能の設定、コマンド、ショートカット、CLI連携、アンインストール方法を解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/vs-code-troubleshooting">VS Code拡張機能のトラブルシューティング</a></td>
+<td>インストール、起動、ログイン、ボタンや会話の欠落などへの対処法を案内</td>
 </tr>
 <tr>
 <td><a href="https://code.claude.com/docs/en/vs-code">VS CodeでClaude Codeを使う</a></td>
@@ -1589,7 +1601,7 @@
 </tbody>
 </table></div>
 <h3>Agents and Tools（スキル・ツール利用・MCP）</h3>
-<p><strong>43ページ</strong></p>
+<p><strong>50ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1667,6 +1679,22 @@
 <td>高速な実行モデルに高性能アドバイザー助言を組み合わせ、コストと品質を両立させるツール</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors">非同期ツールのエラー</a></td>
+<td>非同期ツール利用時にMessages APIが返す400エラーの原因と修正方法を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop">非同期ツールループを構築する</a></td>
+<td>Messages APIで遅いツールをバックグラウンド実行し、待機呼び出しや遅延結果、停止時の終了を処理するループを構築する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features">非同期ツールと他の機能</a></td>
+<td>非同期ツールと各種API機能の併用可否、適用ルール、制約を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools">非同期ツール</a></td>
+<td>長時間かかるツールの実行中もClaudeが作業を続け、完了後に結果を受け取る仕組み。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/<span class="term" tabindex="0">bash<span class="term-popup">バッシュ。Linux等で使われる標準的なシェル（コマンド入力を受け付ける程序）の名前。シェルスクリプトを書く時の定番</span></span>-tool">Bashツール</a></td>
 <td>Claudeが永続bashセッションでシェルコマンド実行を要求できるクライアントツール</td>
 </tr>
@@ -1699,12 +1727,24 @@
 <td>ツール入力をサーバー側バッファリング・JSON検証なしでストリーミングし、レイテンシを削減する機能の使い方</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely">非同期ツール出力を安全に処理する</a></td>
+<td>非同期ツール結果の偽装や未承認実行を防ぐため、危険な処理は独自コードで承認と値を検証する。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">ツール呼び出しの処理</a></td>
 <td>tool_useブロックの解析、tool_resultのフォーマット、is_errorでのエラー処理の手動手順を解説。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">ツール利用の仕組み</a></td>
 <td>ツール実行の場所・エージェントループ・テキスト生成との使い分けを解説</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async">ツール呼び出しを非同期にする</a></td>
+<td>waitツールを宣言し、処理中の即時応答と完了後の結果送信で長時間ツールを非同期実行する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls">非同期ツール呼び出しの管理</a></td>
+<td>非同期ツール実行中の進捗通知、Claudeのテキスト表示、途中終了方法を説明する。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context">ツールコンテキストの管理</a></td>
@@ -1909,7 +1949,7 @@
 </tbody>
 </table></div>
 <h3>Managed Agents（エージェント基盤）</h3>
-<p><strong>57ページ</strong></p>
+<p><strong>78ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1929,6 +1969,38 @@
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/amazon-bedrock">AWS Bedrockで使うClaude Managed Agents</a></td>
 <td>AWS Bedrock上でManaged Agentsを実行するSDK設定（AgentCore連携・IAM制御MCP・EventBridge定期実行・8言語クライアントとリソース名対応表）</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-errors">非同期ツールを使用するセッションのエラー</a></td>
+<td>非同期ツール利用時のセッション作成・メッセージ送信・実行中のエラー原因と対処法を一覧化。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-features">他のセッション機能と非同期ツール</a></td>
+<td>非同期ツールと各セッション機能の互換性や、予算・承認・サブエージェント等の適用ルールを解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-manage">非同期ツールでセッションを管理</a></td>
+<td>非同期ツール実行中に、メッセージ送信、進捗報告、呼び出しの早期終了、エージェントの中断を行う方法。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-rules">非同期ツールのスクリプトとスレッドのルール</a></td>
+<td>スクリプト実行、シェルコマンド、スレッド状態、コール終了・停止の規則を定義。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-run">非同期ツールでセッションを実行する</a></td>
+<td>セッション作成時に非同期ツールを有効化し、各ツール呼び出しイベントに応答する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-safety">非同期ツールを安全に使用する</a></td>
+<td>承認待ちの間も進む非同期ツールでは、危険な操作を独自の承認・検証で防ぎ、資格情報と出力を安全に扱う。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial">非同期ツール用クライアントの構築</a></td>
+<td>低速なカスタムツールをバックグラウンド実行し、途中でメッセージを送り、ターン終了を検知する構築手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/async-tools">Claude Managed Agentsの非同期ツール</a></td>
+<td>ツール実行中もエージェントが作業や応答を続けられる非同期機能を解説。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/budgets">セッションバジェット</a></td>
@@ -2063,6 +2135,14 @@
 <td>サービスとサンドボックスを自社インフラで運用し、モデル提供元も選択可能</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/accept-workload-authorization-grants-keycloak">ワークロード認可グラント用にKeycloakを設定する</a></td>
+<td>自己ホスト型Managed Agentsの認可グラントをKeycloakで受理するため、レルム、クライアント、スコープを構成する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/accept-workload-authorization-grants">ワークロード認可グラントの受け入れ</a></td>
+<td>自己ホスト型デプロイのワークロード認可グラントを検証し、OAuth認可サーバーとMCPサーバーを設定する。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity">エージェントIDと認証情報</a></td>
 <td>短命JWTでエージェントを識別し、秘密マネージャと出力ゲートウェイで認証情報を安全に管理</td>
 </tr>
@@ -2087,20 +2167,64 @@
 <td>セルフホスト型は推論プロバイダー選択やSSO等の機能を持つ一方、ホスト型との差異を確認</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/email">メール</a></td>
+<td>自己ホスト型エージェントのSMTP設定とリスク検知・停止通知の送信手順。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider">Inference provider</a></td>
 <td>セルフホスト型サーバーをBedrock、Google Cloud、Foundry、独自ゲートウェイなどの推論プロバイダーへ接続する設定方法</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore">データベース復元後も一時停止を維持する</a></td>
+<td>DB復元で一時停止が取り消されるため、サーバーだけを起動し、サンドボックス起動前に再設定する。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes">Kubernetesへのデプロイ</a></td>
 <td>2つのHelmチャートでセルフホスト型Claude Managed AgentsをKubernetesに導入し、サンドボックスでセッションを実行する手順</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent">サーバー上のエージェントを一時停止する</a></td>
+<td>自己ホスト型サーバーのエージェントを<span class="term" tabindex="0">HTTP<span class="term-popup">エイチティーティーピー。Webの通信で使われる基本的な約束事（プロトコル）。ブラウザとサーバー、プログラム同士のやり取りの共通言語</span></span>で一時停止・再開し、実行中セッションを中断する。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart">自己ホスト型Claude Managed Agentsのクイックスタート</a></td>
 <td>Docker Composeで開発環境を確認し、初回セッションを実行する手順</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection">リスク検出</a></td>
+<td>自己ホスト型エージェントを毎日検査し、高リスク行為の通知と自動停止を行う。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/investigate-a-flagged-agent">フラグが立てられたエージェントの調査</a></td>
+<td>リスク検出結果と証拠を確認し、エージェントの一時停止、修正、既存セッション更新を行う手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/pricing">リスク検出の料金</a></td>
+<td>Haiku 5.5の検査は初回に28日分、以降は差分を日次確認し、1日上限は2000ドル。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/settings-and-limits">リスク検出の設定、結果、制限</a></td>
+<td>リスク検出の設定、ロール別権限、チェック結果、保存期間や利用制限を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/setup">エージェントのリスク検出を有効にする</a></td>
+<td>対象エージェントの選択、初回チェック、結果確認、自動一時停止の設定と解除手順を説明</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/troubleshooting">リスク検出のトラブルシューティング</a></td>
+<td>リスク検出が実行・完了しない場合やメールが届かない場合の原因と対処法を案内。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox">サーバー上のサンドボックスを停止する</a></td>
+<td>自己ホスト環境で、侵害の疑いや停止処理の長期化があるサンドボックスを手動停止する手順と注意点を解説。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade">セルフホスト型Claude Managed Agentsのアップグレード</a></td>
 <td>KubernetesとDocker Composeでのアップグレード・ロールバック手順とバージョン別対応</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants">ワークロード認可グラント</a></td>
+<td>自己ホスト型サーバーがエージェントごとのOAuthトークンを取得し、MCPサーバーへアクセスする仕組み。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/session-observability">セッションの検査と使用状況の追跡</a></td>
