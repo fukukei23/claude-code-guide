@@ -231,7 +231,7 @@
         </div>
 
         <article class="chapter-body">
-            <h1>22 公式ドキュメント索引 — 527ページの1行要約と新規ページ監視</h1>
+            <h1>22 公式ドキュメント索引 — 536ページの1行要約と新規ページ監視</h1>
 <div class="callout callout-info"><p>Anthropic公式ドキュメントのうち Claude Code 全ページと platform 側のLLM工学関連
 セクションを一括要約した索引。毎日の監視<span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>が公式サイトの新規ページを検出し、
 この章へ自動追記する。</p></div>
@@ -243,10 +243,10 @@
 <li><strong>層の対応は第21章</strong> — <span class="term" tabindex="0">プロンプト<span class="term-popup">AIに渡す指示文のこと。「この機能を作って」「この文を直して」等</span></span>〜グラフの5層のどれに効くページかは
 <a href="21-agent-engineering-layers.html">第21章 <span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>工学の階層</a> で俯瞰できる</li>
 </ol>
-<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>256ページ</strong>（言語別索引11件は対象外）+
-<code>platform.claude.com</code> のLLM工学関連7セクション <strong>271ページ</strong>
+<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>261ページ</strong>（言語別索引11件は対象外）+
+<code>platform.claude.com</code> のLLM工学関連7セクション <strong>275ページ</strong>
 （<span class="term" tabindex="0">API<span class="term-popup">Application Programming Interface（エーピーアイ）の略。あるプログラムの機能を、別のプログラムから呼び出せるようにした「窓口」</span></span>リファレンス等の機械生成ページは対象外）。
-合計 <strong>527ページ</strong>・最終更新 2026-12-10。</p>
+合計 <strong>536ページ</strong>・最終更新 2026-12-12。</p>
 <h2>新規ページ監視の仕組み</h2>
 <p>公式ドキュメントは <code>llms.txt</code>（全ページの機械可読索引）を公開している。
 監視cronが毎日この索引を取得して既知URLリストと<span class="term" tabindex="0">差分<span class="term-popup">変更前後の違い。git diffのように「何がどう変わったか」を示すもの</span></span>を取り、新規ページを検出すると:</p>
@@ -260,7 +260,7 @@
 <hr />
 <h2>Claude Code 公式（code.claude.com・全ページ）</h2>
 <h3>基本・概要・始め方</h3>
-<p><strong>169ページ</strong></p>
+<p><strong>174ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -554,6 +554,10 @@
 <td>Claude Codeの実行時エラー一覧とそれぞれの意味・復旧方法をまとめたページ</td>
 </tr>
 <tr>
+<td><a href="https://code.claude.com/docs/en/eval-builder"><code>/eval-builder</code>でコードレビューをテスト・調整</a></td>
+<td>過去のバグから評価セットを作り、検出漏れを特定して<code>REVIEW.md</code>を改善する。</td>
+</tr>
+<tr>
 <td><a href="https://code.claude.com/docs/en/fast-mode">高速モードで応答をスピードアップする</a></td>
 <td>Claude Opusの応答を最大2.5倍高速化する「fast mode」をClaude Codeで切り替えて使う方法を説明するページ</td>
 </tr>
@@ -786,8 +790,24 @@
 <td>ルーチン機能で、スケジュール・API・GitHubイベントをトリガーに自動実行できる</td>
 </tr>
 <tr>
+<td><a href="https://code.claude.com/docs/en/sandbox-admin-config">組織全体でBashサンドボックスを必須化する</a></td>
+<td>管理設定でBashサンドボックスを強制し、OS別の準備と展開方法を説明する。</td>
+</tr>
+<tr>
 <td><a href="https://code.claude.com/docs/en/sandbox-environments">サンドボックス環境の選択</a></td>
 <td>サンドボックス手法（Bashツール、ランタイム、コンテナ、VM等）を分離範囲と導入コストで比較</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/sandbox-reference">Bashサンドボックスリファレンス</a></td>
+<td>Bashサンドボックスの既定アクセス、認証情報の隠蔽、対象外動作、権限モード別のホスト制御を解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/sandbox-setup">Bashサンドボックスのセットアップ</a></td>
+<td>OS別の準備、モード選択と有効化、動作確認、アクセス範囲の設定手順を解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/sandbox-troubleshooting">Bashサンドボックスのトラブルシューティング</a></td>
+<td>Bashサンドボックスでの通信遮断、Git・SSH、認証情報、ファイル書き込みなどの失敗原因と対処法を案内。</td>
 </tr>
 <tr>
 <td><a href="https://code.claude.com/docs/en/sandboxing">サンドボックスBashツールの設定</a></td>
@@ -1949,7 +1969,7 @@
 </tbody>
 </table></div>
 <h3>Managed Agents（エージェント基盤）</h3>
-<p><strong>78ページ</strong></p>
+<p><strong>82ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -2041,6 +2061,22 @@
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/github">GitHubへのアクセス</a></td>
 <td>エージェントをGitHubリポジトリに接続し、クローン・読み取り・プルリクエスト作成を行う方法を説明する</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls">限定サンドボックスにおけるClaude APIの制限</a></td>
+<td>限定ネットワークのサンドボックスから一部Claude API呼び出しが拒否されるため、対象処理を期限までに外部へ移す。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/migration">限定サンドボックスからClaude API呼び出しを移動する</a></td>
+<td>サンドボックス内のAPI呼び出しと認証情報を特定し、他組織の鍵を排除して期限までに外部へ移行する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/rejected-calls">限定サンドボックスから失敗するClaude API呼び出し</a></td>
+<td>限定クラウドサンドボックスで拒否されるAPI呼び出し、エラー、適用時期と対象外を示す。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/troubleshooting">制限付きサンドボックスからのClaude API呼び出しのトラブルシューティング</a></td>
+<td>制限付きサンドボックスでのClaude API呼び出しの400・403・404エラー等原因と対処を解説。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/mcp-connector">MCPコネクタ</a></td>
