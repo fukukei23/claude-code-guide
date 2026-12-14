@@ -405,6 +405,8 @@ CronCreate:
 
 正典（導入経緯・MLR r6/r7の修復記録）: `01_DECISIONS/claude-code/2026-11-02_簡体字混入対策④-lang_fix実装.md`
 
+**後継: `lang_mix_detector.py`（検知専用・2026-12-08）**: 変換型のlang_fixを停止し、簡体字2,448字+欧文文字化けを**検知して記録するだけ**のStopフックへ置換（応答本文は不変・繁体字はTRADITIONAL_MAP誤検知のため対象外・ふくけい決定）。詳しくは[05_フック](05_フック.md)のlang_mix_detector節参照。review_policy.yaml v1.3.2（2026-12-07）ではMiniMax優先モデルをM4へ恒久変更（簡体字混入0件実測）。
+
 ---
 
 ## 実績（参考）

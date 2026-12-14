@@ -728,6 +728,7 @@ def parse_task_date(text: str) -&gt; date | None:
 <li><code>review_lib.py</code> ＋ <code>tests/test_review_lib.py</code> — レビュー共通<span class="term" tabindex="0">ライブラリ<span class="term-popup">よく使う機能をまとめて再利用可能にした部品集。作りかけの部品を組み込んで使うことで、同じものを一から作らずに済む</span></span>とテスト</li>
 </ul>
 <p>正典（導入経緯・MLR r6/r7の修復記録）: <code>01_DECISIONS/claude-code/2026-11-02_簡体字混入対策④-lang_fix実装.md</code></p>
+<p><strong>後継: <code>lang_mix_detector.py</code>（検知専用・2026-12-08）</strong>: 変換型のlang_fixを停止し、簡体字2,448字+欧文文字化けを<strong>検知して記録するだけ</strong>のStopフックへ置換（応答本文は不変・繁体字はTRADITIONAL_MAP誤検知のため対象外・ふくけい決定）。詳しくは<a href="05-hooks.html">05_フック</a>のlang_mix_detector節参照。review_policy.yaml v1.3.2（2026-12-07）ではMiniMax優先モデルをM4へ恒久変更（簡体字混入0件実測）。</p>
 <hr />
 <h2>実績（参考）</h2>
 <div class="table-wrapper"><table>
