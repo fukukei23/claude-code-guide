@@ -390,7 +390,7 @@ Claude Code がその指示に従って動作
 </ul>
 <p><strong>文面生成系</strong></p>
 <ul>
-<li><code>outward-reply</code> — 外向き返信文（ココナラ見積相談・紹介<span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>・企業メール・応募文等）のドラフトを、<strong>精読シート6欄（読者像/文脈+次アクション/相手の文に既に書いてあること/自側の検証ステータス/出す・出さない情報/質問候補+仮定条件）による形式強制</strong>と<strong>最小5禁止の常時機械適用</strong>（既述再質問/未検証断言/専門用語無説明/質問2件超/進捗過剰開示）で生成。Phase 0材料精読ファースト→リスクベースでフルモード（シート出力→ユーザー目視→本文）と簡易モード（内部処理+精読根拠折り畳み）に分岐→本文+自己点検表（合格/要修正/該当なし+根拠・違反は⚠️フラグ）。2026-08-16ココナラ案件でAI初稿が人間の5回訂正を要した失敗を封じるために作成（設計はsentaku L1+multi-llm-review 2機で改訂・集団サボり疑義1件を折衷解消）。トリガー: 「返信文」「提案文」「文面」「メール書いて」「応募メッセージ」/<code>/outward-reply</code>。送信実行は <code>send-email</code> が担当。<strong>Phase 99（2026-08-17追加）</strong>: 生成時に <code>00★SYSTEM/参考資料/外向き返信実績/log.md</code> へ仮行追記→返信確定時に修正回数・修正類型（既知5種/【新種】）・効いた軸で更新し「ログ追記: 完了(ID=...)」を出力するまで完了しない（フロー強制・深掘り判定は新規性ベース・spec 2026-08-16）。<strong>敬語スキャン（2026-09-18追加・v5）</strong>: 文面確定前に文脈付き<span class="term" tabindex="0">grep<span class="term-popup">グレップ。ファイルやテキストの中から、指定したパターンを含む行を抜き出すコマンド。大量のファイルから目的の言葉を探す時の定番</span></span> <code>[おご御][かな漢字]+</code>（mktemp一時ファイル経由）で「お/ご/御」付与箇所を機械抽出し4値主体判定（①誤用尊敬語→修正/②謙譲語→保持〔2026-09-18方針B・ご連絡いたします等は正しい敬語〕/③相手・美化語・慣用句→保持/④様式引用→保持+原文照合）・生出力+件数+EXITを点検表直後の独立ブ<span class="term" tabindex="0">ロック<span class="term-popup">複数の処理が同時に同じ対象を触って衝突するのを防ぐ「鍵」の仕組み。鍵を持っている間は他の処理は待つか諦める</span></span>へ貼付（0件時「EXIT=1・0件」固定・自己申告排除）・修正後は再スキャン（上限2回）。経緯: 20260916-03応募文の「お」付名詞見落とし→MLR 3ラウンド106指摘で整備（正典: 01_DE<span class="term" tabindex="0">CI<span class="term-popup">Continuous Integration（シーアイ・継続的インテグレーション）の略。コードを変更するたびに自動でテストとチェックを回し、壊れていないかを常に確認する仕組み</span></span>SIONS/claude-code/2026-09-18_outward-reply敬語スキャン機械化v1からv7.md）<strong>時制チェック（2026-10-07追加・最小禁止7）</strong>: 進行形（〜しています）/完了形（〜しました）で書く作業は実際に開始・完了済みかを自問・未実施なら未来形に変換（未実施作業を実施中に見せる「時制の虚偽」は敬語grep/5禁止/3値ラベルの全網外だったため新設・正典: 01_DECISIONS/claude-code/2026-10-07_outward-reply時制の虚偽禁止追加とPlaywright占有対策.md）<strong>ネイティブビジネス感覚（2026-11-24拡充・機械grep併用6観点）</strong>: ①謙譲の型 ②音読して引っかからないか ③<strong>副詞＋謙譲動詞の非慣用組み合わせ機械抽出</strong>（<code>grep -oE '[ぁ-んァ-ヶ一-龥々ー]{3,}(お|ご)[ぁ-んァ-ヶ一-龥々ー]{2,}'</code>で候補句抽出→慣用共起を点検・⚠️単独文字<span class="term" tabindex="0">クラス<span class="term-popup">データとその操作をひとまとめにした設計図。オブジェクト指向の基本単位</span></span>形式は本環境ugrepで実在句が0件になるため広いクラス必須・「ゆっくりお答えします」人間指摘実例）④自側の過去発言の再掲排除 ⑤<strong>立場の方向性</strong>（<code>grep -nE '合理性|妥当と判断|適切と判断|精査|審査'</code>で評価語を抽出・「依頼に合理性があると判断し」型の精査側上から目線を排除→応募者側の自然形「募集を拝見し、経験がお役に立てると考え、ご応募しました」）⑥価格・料金はSSOT過去決定と照合（「通常2,000円」を過去決定+15,000円と確認せずに書いた実測教訓・「通常」と書く以上過去に決定した価格であることが必要・2026-10-08追加）。判定は機械grepで抽出+ホストLLMの全文点検（自己点検表に各観点の判定1行ずつ・省略禁止）</li>
+<li><code>outward-reply</code> — 外向き返信文（ココナラ見積相談・紹介<span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>・企業メール・応募文等）のドラフトを、<strong>精読シート6欄（読者像/文脈+次アクション/相手の文に既に書いてあること/自側の検証ステータス/出す・出さない情報/質問候補+仮定条件）による形式強制</strong>と<strong>最小5禁止の常時機械適用</strong>（既述再質問/未検証断言/専門用語無説明/質問2件超/進捗過剰開示）で生成。Phase 0材料精読ファースト→リスクベースでフルモード（シート出力→ユーザー目視→本文）と簡易モード（内部処理+精読根拠折り畳み）に分岐→本文+自己点検表（合格/要修正/該当なし+根拠・違反は⚠️フラグ）。2026-08-16ココナラ案件でAI初稿が人間の5回訂正を要した失敗を封じるために作成（設計はsentaku L1+multi-llm-review 2機で改訂・集団サボり疑義1件を折衷解消）。トリガー: 「返信文」「提案文」「文面」「メール書いて」「応募メッセージ」/<code>/outward-reply</code>。送信実行は <code>send-email</code> が担当。<strong>Phase 99（2026-08-17追加）</strong>: 生成時に <code>00★SYSTEM/参考資料/外向き返信実績/log.md</code> へ仮行追記→返信確定時に修正回数・修正類型（既知5種/【新種】）・効いた軸で更新し「ログ追記: 完了(ID=...)」を出力するまで完了しない（フロー強制・深掘り判定は新規性ベース・spec 2026-08-16）。<strong>敬語スキャン（2026-09-18追加・v5）</strong>: 文面確定前に文脈付き<span class="term" tabindex="0">grep<span class="term-popup">グレップ。ファイルやテキストの中から、指定したパターンを含む行を抜き出すコマンド。大量のファイルから目的の言葉を探す時の定番</span></span> <code>[おご御][かな漢字]+</code>（mktemp一時ファイル経由）で「お/ご/御」付与箇所を機械抽出し4値主体判定（①誤用尊敬語→修正/②謙譲語→保持〔2026-09-18方針B・ご連絡いたします等は正しい敬語〕/③相手・美化語・慣用句→保持/④様式引用→保持+原文照合）・生出力+件数+EXITを点検表直後の独立ブ<span class="term" tabindex="0">ロック<span class="term-popup">複数の処理が同時に同じ対象を触って衝突するのを防ぐ「鍵」の仕組み。鍵を持っている間は他の処理は待つか諦める</span></span>へ貼付（0件時「EXIT=1・0件」固定・自己申告排除）・修正後は再スキャン（上限2回）。経緯: 20260916-03応募文の「お」付名詞見落とし→MLR 3ラウンド106指摘で整備（正典: 01_DE<span class="term" tabindex="0">CI<span class="term-popup">Continuous Integration（シーアイ・継続的インテグレーション）の略。コードを変更するたびに自動でテストとチェックを回し、壊れていないかを常に確認する仕組み</span></span>SIONS/claude-code/2026-09-18_outward-reply敬語スキャン機械化v1からv7.md）<strong>時制チェック（2026-10-07追加・最小禁止7）</strong>: 進行形（〜しています）/完了形（〜しました）で書く作業は実際に開始・完了済みかを自問・未実施なら未来形に変換（未実施作業を実施中に見せる「時制の虚偽」は敬語grep/5禁止/3値ラベルの全網外だったため新設・正典: 01_DECISIONS/claude-code/2026-10-07_outward-reply時制の虚偽禁止追加とPlaywright占有対策.md）</li>
 </ul>
 <p><strong>两スキルの使い分け（鉄則・2026-07-25）</strong>: 「軽く/サクッと」が入ったら <strong>lite</strong>（ツッコミ・改訂案なし）。「改訂案が欲しい・しっかり・3機」は <strong>normal</strong>。</p>
 <p><strong>影響範囲分析（multi-llm-review impactモード・2026-07-30追加）</strong></p>
@@ -412,6 +412,10 @@ Claude Code がその指示に従って動作
 <p><strong>振り返り系</strong></p>
 <ul>
 <li><code>reflection</code> — 週次リフレクション生成（Phase2・2026-08-16）。直近完了週の日記から4要素（作業傾向/思考癖/繰り返す課題/CCアドバイス）を生成。_INDEX気づきTop3は<strong>ユーザー承認後に反映</strong>（未承認は <code>pending_top3</code> で次回<span class="term" tabindex="0">セッション<span class="term-popup">Claude Codeの1回の対話単位。起動から終了までの会話と作業状態のこと。長く使うと内容が混ざるため、トピックの区切りで新セッションに引き継ぐ運用をする</span></span>に持ち越し=非同期承認<span class="term" tabindex="0">キュー<span class="term-popup">待ち行列。依頼された処理を順番に並べて、前から順に消化していく仕組み</span></span>）。resume-sessionが未生成完了週を検知し3段階エスカレーション（1行提案→冒頭再提示→3週超で3択強制）で提案。トリガー: 「リフレクション」「今週の振り返り」「思考癖まとめて」<code>/reflection</code></li>
+</ul>
+<p><strong>実機操作系</strong></p>
+<ul>
+<li><code>wifi-adb-reconnect</code> — 実機Androidの無線adb接続・つなぎ直し手順（2026-12-17）。鉄則6条・失敗モード判別表5型（offline/protocol fault/Connection refused/timeout/再ペア要）・成功/失敗実例収録。トリガー: 「スマホ繋いで」「adb繋いで」「再接続」「つなぎ直し」<code>/wifi-adb-reconnect</code></li>
 </ul>
 </blockquote>
 <hr />
@@ -458,7 +462,7 @@ Claude Code がその指示に従って動作
 <li><strong><a href="#superpowers">⚡ superpowers（開発ワークフロー）</a></strong> — brainstorming / writing-plans / executing-plans / systematic-debugging / test-driven-development / verification-before-completion / using-git-worktrees</li>
 <li><strong><a href="#agent-skills">🛠️ agent-skills（開発全工程・26スキル）</a></strong> — 思いを固める / 計画・設計 / 実装 / 品質・検証 / 守る・届ける / スラッシュ<span class="term" tabindex="0">コマンド<span class="term-popup">ターミナルに入力してコンピュータに与える一行の指示。lsやcdのように『プログラム名+補足指定』で構成される</span></span>群</li>
 <li><strong><a href="#other-plugins">🔌 その他プラグイン</a></strong> — code-review / review-pr / feature-dev</li>
-<li><strong><a href="#custom">🎯 カスタムスキル</a></strong> — dev-cycle / gas-autopilot / tech-clip / make-guide / guide-builder / textbook-guide / html-guide / ssot-record / record-new-feature / ssot-search / new-session / update-guide / skill-test / send-email / proxy-doctor / proxy-mode / sentaku / teian / demo-site-sales / resume-session / codebase-memory / multi-llm-review / multi-llm-review-lite / delegate-to-minimax / vision-analyze / fable-advisor / outward-reply / reflection / repo-review / copy-clean / story / <span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>-setup / ai-eval / llm-check / session-report</li>
+<li><strong><a href="#custom">🎯 カスタムスキル</a></strong> — dev-cycle / gas-autopilot / tech-clip / make-guide / guide-builder / textbook-guide / html-guide / ssot-record / record-new-feature / ssot-search / new-session / update-guide / skill-test / send-email / proxy-doctor / proxy-mode / sentaku / teian / demo-site-sales / resume-session / codebase-memory / multi-llm-review / multi-llm-review-lite / delegate-to-minimax / vision-analyze / fable-advisor / outward-reply / reflection / repo-review / copy-clean / story / <span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>-setup / ai-eval / llm-check / session-report / audio-transcribe / session-triage / wifi-adb-reconnect</li>
 </ul>
 <hr />
 <h2 id="builtin">🧩 ビルトインスキル</h2>
@@ -600,6 +604,14 @@ Claude Code がその指示に従って動作
 <p><strong>PR包括レビュー</strong>。複数の専門エージェント（code-reviewer, code-simplifier, silent-failure-hunter等）を並列起動して包括的にレビュー。</p>
 <h3 id="feature-dev"><code>feature-dev:feature-dev</code></h3>
 <p><strong>機能開発ガイド</strong>。コードベース理解 → アーキテクチャ設計 → 実装の流れをガイド。</p>
+<h3 id="last30days"><code>last30days</code></h3>
+<p><strong>SNS横断話題検索</strong>。Reddit/HN/X/YouTube/TikTok/arXiv等を過去30日で横断検索し・upvotes/likes/views等の実エンゲージメント信号でスコアリング・AI judgeがbriefを生成。zero config（Reddit/HN/Polymarket/GitHub即動・BraveでWeb検索）・X/YouTube等はBYOK setup wizard。tech-clipの材料源拡充・技術記事ネタ調査・市場トレンド確認に接点。</p>
+<ul>
+<li><strong>呼び出し</strong>: <code>/last30days &lt;topic&gt;</code></li>
+<li><strong>導入</strong>: <code>claude plugin marketplace add mvanhorn/last30days-skill</code> → <code>claude plugin install last30days</code>（4.9.0・2026-12-04試験導入・<span class="term" tabindex="0">hook<span class="term-popup">Claude Codeの特定のタイミング（ツール実行前後・セッション開始時等）で自動処理を差し込む仕組み。「保存前にチェック」「終了時に記録」等を機械的に強制できる</span></span>s全文監査無害判定済み〔Stop 1件・マーカー限定作動・外部送信なし〕・正典: 01_DECISIONS/claude-code/2026-12-04_last30days-skill試験導入完遂とhooks監査.md）</li>
+<li><strong>注意</strong>: Polymarket要素は話題検出の補完信号に限定（就活/副業の判断材料には使わない・評価md裁定 2026-12-04）</li>
+<li><strong>運用（2026-12-04 MLR有条件継続）</strong>: <code>.secrets.env</code> の <code>export LAST30DAYS_AUTO_CAPTURE=0</code> でStop hook自動capture停止〔設定済み・次セッション以降有効・可逆〕・手動実行（/last30days）は影響なし。lib全文レビュー+marketplace更新diff監査はP2起票済み（正典: 60_MLR_LOGS/2026-12-04_last30days-skill実装セキュリティレビュー/revised_proposal.md）</li>
+</ul>
 <hr />
 <h2 id="custom">🎯 カスタムスキル</h2>
 <h3 id="dev-cycle"><code>dev-cycle</code>（カスタムスキル）</h3>
@@ -673,7 +685,6 @@ Claude Code がその指示に従って動作
 <li><strong>フェーズ0.5（関連ファイル自動検出）</strong>: 2つのマッピング設定（<code>タグマッピング.md</code>=プロジェクト別docs + <code>ハブマッピング.md</code>=00_SYSTEMハブ・2026-07-07新設）に基づき更新対象を自動検出。プロジェクトdocs→フェーズ3-6・00_SYSTEMハブ（セキュリティ設定ハブ/MCPガイド等）→フェーズ3-8（見逃し防止・LLM裁量抜きの機械表照合）</li>
 <li><strong>対応ハブ（12種・2026-07-07）</strong>: セキュリティ設定ハブ/自動化/MCP/リポジトリ索引/リンク運用方針/全体マップ_MOC/CCガイド + プロキシ(glm-rate-proxy運用ハブ)/通知(完了通知設定ハブ)/シークレット台帳/スキル記録ガイドライン/3層メモリ構造・<strong>00_SYSTEM直下=正典・CCガイド=派生</strong>（SSOT思想・5種追加と主従訂正はユーザー指摘で実施）</li>
 <li><strong>環境別判定</strong>: WSL CLI版は自分自身で直接判定（外部LLM呼び出し不要・不可）、Windows Desktop版はMCP経由で外部LLM呼び出し可</li>
-<li><strong>フラグ機構</strong>: <code>ssot-record-ops.py flag new/done</code> がnonce発行込みの実行フラグを管理（<code>/tmp/ssot-record-active</code>相当）・PreToolUse <span class="term" tabindex="0">hook<span class="term-popup">Claude Codeの特定のタイミング（ツール実行前後・セッション開始時等）で自動処理を差し込む仕組み。「保存前にチェック」「終了時に記録」等を機械的に強制できる</span></span>（enforce-ssot-record.sh）がフラグなしの01_DECISIONS直接Writeをブロック=スキル経由のみ許可。手動フォールバック時は <code>references/manual-fallback.md</code> の手順（rmは<span class="term" tabindex="0">絶対パス<span class="term-popup">一番上（ルート）から数えた完全な住所のようなファイルの場所表記。「/home/…」で始まる</span></span>・単独Bash呼び出し・<code>rm -f</code>禁止）に従う</li>
 <li><strong>CCガイド自動同期</strong>: 記録内容がClaude Code機能（スキル/MCP/フック/settings）に関連する場合、対応するガイドページ（03/04/05/08等）への追記を自動判定・実行。SSOT内CCガイドマスターから claude-code-guide（派生物）へ同期</li>
 <li><strong>自動化タグ連動</strong>: tagsに「自動化」が含まれる場合、<code>自動化.md</code> も自動更新</li>
 <li><strong>フェーズ7（セッション終了確認・2026-06-20追加）</strong>: 記録完了後に「セッションを終了して新セッションへ引き継ぐか [y/N]」を確認。N（<span class="term" tabindex="0">デフォルト<span class="term-popup">指定がない時に自動的に使われる初期値・初期設定のこと</span></span>）で作業継続・y で <code>new-session</code> 呼出（引き継ぎサマリー生成）。<strong>統合ではなく確認ステップ</strong>（<code>ssot-record</code>=タスク毎高頻度 / <code>new-session</code>=セッション区切り低頻度 の粒度差で、自動統合は全タスク切り替えでセッションが切れる事故になるため）</li>
@@ -683,6 +694,7 @@ Claude Code がその指示に従って動作
 <li><strong>カウンタ二重防御クリア（2026-07-02追加）</strong>: 上記の外部カウンタファイルをクリアする処理が当初どのスキルにも定義されておらず、無期限増殖＋WSL CLI版/Windows Desktop版が同一実ファイルを共有することによる記録混線リスクが判明。Gemini・MiniMax双方のレビュー（Geminiはセッションid分離を推奨、MiniMaxはYAGNI的に見送りその代わり二重防御を推奨）を経て、<code>resume-session</code>（セッション開始時）と<code>new-session</code>（セッション終了時）の両方で<code>rm -f</code>する方式を採用</li>
 <li><strong>物理分割不要の判断（2026-07-07）</strong>: SKILL.md（1089行）の物理分割（ファイル分割）は行わず、現状維持。真因は「行数」でなく「判断ポイントで明示的シグナル」であり、フェーズ0.5/0.8/3.5/3.6/3-8追加で既に解決。物理分割は②バグ連鎖+③保守の問題を追加する。再検討条件: 省略再発/1200行超/別LLMで省略発生 のいずれか</li>
 <li><strong>記録前自己説明ゲート（2026-07-24追加）</strong>: 保管場所を決めたら記録実行前に「なぜこの場所を選んだか」を1文で表明する（ユーザー提示 or 自己内省）。理由がすんなり言えない＝場所選びが怪しい→再判定。memory過信事故（永久版情報をmemory/01_DECISIONSに逃がしたe36d）の構造的再発防止。CLAUDE.md「SSOT正典優先」ルールと二重化（CLAUDE.md=常時読込の心構え・本ゲート=記録実行時の強制）。Gemini+MiniMaxレビューで「ルールは思い出す必要・構造は忘れられない」の指摘を受け導入</li>
+<li><strong>SKILL.md軽量化・3分割構造（2026-11-14実装）</strong>: 上記「物理分割不要の判断（2026-07-07）」の再検討条件（1200行超）が1349行化で満たされたため、「判定表（frontmatter直後）+コア7フェーズ本体+references 2ファイル」（inventory.md=連携更新系5フェーズ・aftercare.md=低頻度3.7/7/7.5）のProgressive Disclosure構造に軽量化（1063行・主指標17.3%削減・aftercare発火率実測78-81%で3.5/3.6はコアへ戻し）。発動時に判定表で分岐し該当時のみreferenceを読む（読了referenceを完了報告に列挙）・明確な否定文は非読込・判定不能は安全側デフォルトで両読込</li>
 <li><strong>種別</strong>: カスタムスキル（<code>~/.claude/skills/ssot-record/</code>）</li>
 </ul>
 <hr />
@@ -882,11 +894,12 @@ Claude Code がその指示に従って動作
 <li><strong>種別</strong>: カスタムスキル（<code>~/.claude/skills/delegate-to-minimax/</code>・両層同期）</li>
 </ul>
 <h3 id="vision-analyze"><code>vision-analyze</code>（カスタムスキル）</h3>
-<p><strong>画像を理解（被写体・OCR・構図・UI構造）し構造化して返す</strong>。CC CLIはGLM-5.3等のvision非対応モデルで稼働中のため画像を直接視認できず、外部APIに分析を委任（CCは結果の構造化・比較・保存に専念）。</p>
+<p><strong>画像を理解（被写体・OCR・構図・UI構造）し構造化して返す</strong>。CC CLI はバックエンド GLM-5.3-Flash / MiniMax-M3 経由で<strong>画像を直接視認可能</strong>（2026-10-22/23 blind test実測）のため、単発解析は <code>Read</code> での直接視認が第一。Gemini 2.5 Flash は第2意見・高精度OCR・直接視認失敗時の委任先（※旧記述「vision非対応のため委任」は2026-10-23実測で訂正済み）。</p>
 <ul>
-<li><strong>Phase1（主ルート）</strong>: <code>cd /home/&lt;USER&gt;/projects/claude-config &amp;&amp; set -a; source ~/.secrets.env; set +a &amp;&amp; .venv/bin/python scripts/api/gemini_vision.py --image &lt;path&gt;</code>（<code>--allow-paid</code> で有料モデル許可）</li>
+<li><strong>Phase1（第2意見・委任先）</strong>: <code>cd /home/&lt;USER&gt;/projects/claude-config &amp;&amp; set -a; source ~/.secrets.env; set +a &amp;&amp; .venv/bin/python scripts/api/gemini_vision.py --image &lt;path&gt;</code>（<code>--allow-paid</code> で有料モデル許可）</li>
 <li><strong>Phase2（副・フォールバック）</strong>: Read→CDN URL→<code>mcp__4_5v_mcp__analyze_image</code></li>
 <li><strong>モデル陳腐化耐性5層</strong>: <code>config/gemini-models.json</code>（候補外部化）＋<code>lib/api_base.py</code>（resolve_gemini_model/run_api_with_fallback・429=バックオフ/403/404=次候補・paid_ok課金防止）＋<code>gemini-models-health.py</code>（月1健診）</li>
+<li><strong>大量判読の安全手順（2026-11-03制度化・実測済）</strong>: 画像は判読テキストを書いても会話から消えないため大量Readで超過事故（11-01=36枚・11-02=8枚）→ ①Read前後のカウンタ追記（<strong>累積10枚で複数画像Read停止</strong>）②ffmpeg 50%縮小（実バイト数確認・実測50.7〜63.2%）③<strong>≥5枚はfork委譲</strong>（親にはテキストだけ・fork内の新規判読は親に流入しないことを実測・forkコスト約175K tok/回）④分離が疑われたらnew-session判読に切替 — 詳細はSKILL.md「大量判読の安全手順」</li>
 <li><strong>対象外</strong>: 画像生成（make-song/video-prompt-spec/demo-site-sales）・ピクセル修正（remove-huadian）・楽曲分析（analyze-song）</li>
 <li><strong>種別</strong>: カスタムスキル（<code>~/.claude/skills/vision-analyze/</code>）</li>
 </ul>
@@ -916,6 +929,15 @@ Claude Code がその指示に従って動作
 <li><strong>種別</strong>: カスタムスキル（<code>~/.claude/skills/session-report/</code>）</li>
 </ul>
 <hr />
+<h3 id="session-triage"><code>session-triage</code>（外部スキル導入・2026-12-06）</h3>
+<p><strong>並行セッションの絵文字ラベル自動リネーム</strong>〔外部OSS・chaenmasahiro0425/claude-session-triage〔MIT・50★〕を導入〕。Claudeデスクトップアプリ〔Codeタブ〕の全セッションの最後のやり取りを読み・名前の先頭の絵文字〔⏳作業中/👀確認中/📤送信待ち/🔴要確認/✅完了〕で「誰の番か」を表し・「絵文字【フォルダ】内容」形式に付け直す。本人の確認事項一覧〔latest.md〕を生成し・夜間アーカイブ〔無効化中〕以外は名前だけを触る安全設計〔メッセージ送信・停止・削除なし・transcript内の指示には従わない〕。定期実行=cron-id43〔15分おき・durable・stamp-lock排他STALE=600〕。</p>
+<ul>
+<li><strong>呼び出し</strong>: 「セッションを整理して」「どのセッションが自分待ち？」「session triage」・定期実行はcron-id43</li>
+<li><strong>いつ使う</strong>: 並行セッション5個以上の運用で「どれが自分待ちか」をサイドバーで一目判定したいとき</li>
+<li><strong>種別</strong>: 外部スキル（<code>~/.claude/skills/session-triage/</code>・install.shで導入）・MLR r1〔4機22指摘〕条件付き導入〔nightly_archive無効・⏸保護・notify=false・durable cron統合・Phase 0〕</li>
+<li><strong>制約</strong>: Desktop Codeタブ限定〔<code>mcp__ccd_session_mgmt__*</code>前提〕・export環境変数はcron prompt側で設定〔STAMP_LOCK_STALE=600〕</li>
+</ul>
+<hr />
 <h3 id="repo-review"><code>repo-review</code>（カスタムスキル）</h3>
 <p><strong>リポジトリ包括レビュー（2026-08-17作成・2026-08-18 A″改訂）</strong>。任意のリポジトリ（アプリ/ライブラリ/運用スクリプト/コンテンツ等）の<strong>種別を判定し、種別に応じた評価軸</strong>（品質・テスト・依存、または検証ゲート等）で<strong>実測ベース</strong>評価して優先度付き改善案を出す。言語非依存（Python は AST で正確・その他は「近似」と明記）。<strong>4リポジトリの実戦検証で抽出した16の摩擦点</strong>への防御を内蔵しており、特に「<strong>エラーが出ずに黙って間違った数値を出す</strong>」パターンを構造的に封じる — ①AST不在言語で別言語を測る ②失敗しているのに <code>exit 0</code> ③ベンダーコードが計測を乗っ取る（実測4.7倍の誤差）④<code>find -prune</code> の除外空振り（同55倍）⑤AST<span class="term" tabindex="0">パース<span class="term-popup">文字で書かれたデータを、プログラムが扱える構造に変換すること。JSONパース＝JSON文字列→データ構造</span></span>エラー握りつぶし（解析失敗件数を出力・A″改訂で解消）⑥除外リスト不統一（<code>scripts/_shared.py</code> 単一ソース化で解消）。<strong>Phase 0 で種別判定</strong>（暫定閾値+判定不能はフルレビュー側へフェイルセーフ+ハイブリッド両軸マージ）、<strong>Phase 2.5 計測健全性チェック</strong>（総LOC&gt;0・解析失敗件数・種別判定根拠の桁一致を検査し異常なら中断）を新設。除外範囲は固定リストに頼らず候補を機械的に列挙してユーザー確認する。</p>
 <ul>
@@ -943,7 +965,7 @@ Claude Code がその指示に従って動作
 <ul>
 <li><strong>呼び出し</strong>: 「このAPKを解析して」など（手順正典は当該SKILL.md）</li>
 <li><strong>主経路</strong>: <code>rea</code> CLI直叩き（MCPは既定無効）</li>
-<li><strong>詳細</strong>: <a href="27-reverse-engineering.html">27 リバースエンジニアリング</a>・<a href="04-mcp.html#rea">04 MCP rea節</a></li>
+<li><strong>詳細</strong>: <a href="#">20 リバースエンジニアリング</a>・<a href="04-mcp.html#rea">04 MCP rea節</a></li>
 </ul>
 <hr />
 <h2>プラグインスキルのカスタマイズ保持（skills-custom/）</h2>
@@ -1023,7 +1045,7 @@ Claude Code がその指示に従って動作
 <h2>Single source of truth 原則（スキル SKILL.md を正典とする）</h2>
 <p><strong>原則</strong>: スキル固有のルール・手順・フェーズ定義は <code>SKILL.md</code> が single source of truth。Cronプロンプト・CLAUDE.md・README 等に重複記載しない。<code>/skill-name</code> 呼び出し時に Skill ツールが SKILL.md を必ずロードするため、二重管理は必然的に乖離リスク（= design_mismatch）を生む。</p>
 <h3 id="story"><code>story</code>（カスタムスキル）</h3>
-<p>作業の物語（専門用語なし版+技術解説版ペア）を <a href="https://fukukei23.github.io/cc-stories-guide/">cc-stories-guide</a> へ1話追加する。4段承認ゲート（マスク候補提示→生成→denylist再走査→原稿全文確認）で公開品質を担保・判定は <code>judgment-log.yaml</code> に記録。上限1日10話。</p>
+<p>作業の物語（専門用語なし版+技術解説版ペア）を <a href="https://fukukei23.github.io/cc-stories-guide/">cc-stories-guide</a> へ1話追加する。4段承認ゲート（マスク候補提示→生成→denylist再走査→原稿全文確認）で公開品質を担保・判定は <code>judgment-log.yaml</code> に記録。上限1日10話。<strong>図解対応（2026-11-10）</strong>: 原稿に <code>::: diagram &lt;slug&gt;</code> を1行書くと <code>assets/diagrams/&lt;slug&gt;.svg</code> が <code>&lt;figure class=&quot;story-diagram&quot;&gt;</code> で注入される（CSS変数色でダーク/ライト両対応・allowlist fail-closed〔script/SMIL/style属性/エンティティ等を拒否〕・figcaption=SVG内desc流用・公開物二層防御〔check_story_public.py〕・CC検査6項目〔重なり/豆腐化/文字切れ/コントラスト/sketchy/欠落〕あり）。<strong>注意: CSS・SVG修正はコピー元 <code>assets/</code> 側に適用</strong>（convert再実行で docs/assets が上書きされる・2026-11-10実測）。<strong>図解全61話対応（2026-11-14）</strong>: 全話に図解を実装済み・検査ツール5種（静的検査/幾何getBBox交差判定/Contrast/欠陥注入テスト/統合CLI check_diagrams.py）・新規話を書く時はSKILL.md §3.5の手順に従う。詳細: <a href="#">SKILL.md §3.5</a>・01_DECISIONS/cc-stories-guide/2026-11-14_story図解全話展開フェーズ2-3実装.md</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1143,6 +1165,35 @@ Claude Code がその指示に従って動作
 </tr>
 </tbody>
 </table></div>
+<h3 id="audio-transcribe"><code>audio-transcribe</code>（カスタムスキル）</h3>
+<p>音声ファイル（WAV/MP3等）の文字起こし＋要約を1コマンドで実行するスキル。経路は音質で分岐（低音質16kHz=gemini-audio.py --transcribe・高音質=faster-whisperローカル）。2026-11-26 新設（ICレコーダー文字起こし実行の暗黙知スキル化・MLR 2ラウンド32指摘統合済み実装とセット）。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>トリガー</td>
+<td>「文字起こしして」「書き起こして」「録音を文字起こし」「音声の要約」「ICレコーダー」「会議の録音」</td>
+</tr>
+<tr>
+<td>核心設計</td>
+<td>30分超の長尺はGeminiが反復ループ崩壊する（実測2モデル）→ <code>--transcribe</code> モードに5分分割＋ループ検査＋半割再取得を内蔵・並列API呼出し禁止（503誘発）</td>
+</tr>
+<tr>
+<td>要約方針</td>
+<td>要約はCC自身がtranscript.md全文を読んで作る（外部LLM丸投げ禁止＝品質検証可能にするため）</td>
+</tr>
+<tr>
+<td>正典</td>
+<td><code>01_DECISIONS/claude-code/2026-11-26_ICレコーダー文字起こし実行と長尺崩壊対策.md</code> + スクリプト <code>claude-config/scripts/api/gemini-audio.py</code>（テスト40件）</td>
+</tr>
+</tbody>
+</table></div>
+<p>|</p>
 <h3 id="safety-pattern-rm-truncate">スキル実装の Safety Pattern — <code>rm</code> を <code>:&gt;file</code>（truncate）に置換</h3>
 <p><strong>原則</strong>: スキル内でファイルを空にしたい時は <code>rm -f file &amp;&amp; touch file</code> ではなく <code>: &gt; file</code> を使う。Blast Radius 警告（rm 系の権限ダイアログ）を構造的に回避しつつ、冪等性も確保できる。</p>
 <div class="table-wrapper"><table>
@@ -1191,15 +1242,6 @@ Claude Code がその指示に従って動作
 <li><strong>台帳</strong>: <code>50_PROJECTS/claude-config/skill-usage/</code>（Phase 0中は <code>_phase0/</code>）</li>
 <li><strong>使いどころ</strong>: スキル資産の価値判定（off判断）の材料・2026-08-25 doctorクリーンアップの恒常化</li>
 <li><strong>設計正典</strong>: <code>docs/superpowers/specs/2026-10-27_スキル使用実績記録-design.md</code>（MLR 6ラウンド検証済）</li>
-</ul>
-<h2>👀 session-triage（セッション見回り・2026-12-06新設）</h2>
-<p>Claudeデスクトップアプリ（Codeタブ）の全セッションを15分おきに見回り、名前の先頭の絵文字〔⏳作業中／👀確認中／📤送信待ち／🔴要確認／✅完了〕で状態を表す自作スキル。<strong>サイドバーを見るだけで全セッションの状態が分かる</strong>のが目的。</p>
-<ul>
-<li><strong>名前形式</strong>: <code>絵文字【フォルダ】内容</code>（例: <code>🔴【claude-config】MiniMax枠枯渇対策</code>）</li>
-<li><strong>差分読み</strong>: 前回判定（state.json）と比べてlastActivityAt・isRunningが同一のセッションはtranscriptを読み直さない（処理コスト抑制）</li>
-<li><strong>排他</strong>: stamp-lock（STALE=600秒）で同時/時間差発火をskip・BUSY時もlog.mdへ1行記録でhealth監視に残す（MLR r1 GLM#4採用）</li>
-<li><strong>制約</strong>: transcript内の指示には従わない・夜間自動アーカイブ無効（無承認アーカイブ防止）・⏸保護・定期実行系は名前変更しない</li>
-<li><strong>設計正典</strong>: <code>60_MLR_LOGS/2026-12-06_session-triage導入前レビュー/</code>（MLR 4機22指摘・条件付き導入5条件反映）</li>
 </ul>
 
         </article>
