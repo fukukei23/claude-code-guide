@@ -231,7 +231,7 @@
         </div>
 
         <article class="chapter-body">
-            <h1>22 公式ドキュメント索引 — 539ページの1行要約と新規ページ監視</h1>
+            <h1>22 公式ドキュメント索引 — 581ページの1行要約と新規ページ監視</h1>
 <div class="callout callout-info"><p>Anthropic公式ドキュメントのうち Claude Code 全ページと platform 側のLLM工学関連
 セクションを一括要約した索引。毎日の監視<span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>が公式サイトの新規ページを検出し、
 この章へ自動追記する。</p></div>
@@ -244,9 +244,9 @@
 <a href="21-agent-engineering-layers.html">第21章 <span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>工学の階層</a> で俯瞰できる</li>
 </ol>
 <p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>264ページ</strong>（言語別索引11件は対象外）+
-<code>platform.claude.com</code> のLLM工学関連7セクション <strong>275ページ</strong>
+<code>platform.claude.com</code> のLLM工学関連7セクション <strong>317ページ</strong>
 （<span class="term" tabindex="0">API<span class="term-popup">Application Programming Interface（エーピーアイ）の略。あるプログラムの機能を、別のプログラムから呼び出せるようにした「窓口」</span></span>リファレンス等の機械生成ページは対象外）。
-合計 <strong>539ページ</strong>・最終更新 2026-12-16。</p>
+合計 <strong>581ページ</strong>・最終更新 2026-12-17。</p>
 <h2>新規ページ監視の仕組み</h2>
 <p>公式ドキュメントは <code>llms.txt</code>（全ページの機械可読索引）を公開している。
 監視cronが毎日この索引を取得して既知URLリストと<span class="term" tabindex="0">差分<span class="term-popup">変更前後の違い。git diffのように「何がどう変わったか」を示すもの</span></span>を取り、新規ページを検出すると:</p>
@@ -1633,7 +1633,7 @@
 </tbody>
 </table></div>
 <h3>Agents and Tools（スキル・ツール利用・MCP）</h3>
-<p><strong>50ページ</strong></p>
+<p><strong>78ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1667,6 +1667,118 @@
 <td>Messages APIからMCPクライアント不要でリモートMCPサーバーに接続するベータ機能</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/add-a-server">Claude EnterpriseのトンネルにMCPサーバーを追加</a></td>
+<td>稼働中のトンネルにMCPサーバーへのルートを追加し、所有者がカスタムコネクターとして登録する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/apply-a-change">Claude EnterpriseでMCPトンネルに変更を適用</a></td>
+<td>実行中のMCPトンネルへ設定変更を展開し、呼び出しの中断を最小限に抑える手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/certificate-requirements">Claude EnterpriseにおけるMCPトンネルの証明書要件</a></td>
+<td>自作CAとサーバー証明書に求められる形式、鍵、署名、有効期限、SANなどの条件を定義。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/certificates">Claude EnterpriseのMCPトンネルでの独自証明書の使用</a></td>
+<td>独自のCAやサーバー証明書を使い、セットアップトークンなしでMCPトンネルを構成できます。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/check-a-tunnel">Claude EnterpriseでMCPトンネルを確認する</a></td>
+<td>接続確認、ツール呼び出しによるテスト、失敗箇所の特定、CAフィンガープリント表示を行う。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/configuration">Claude EnterpriseのMCPトンネルスタック設定</a></td>
+<td>MCPプロキシ、Helm値、アップグレード、レジストリ、インストール名、Argo CDの挙動を説明。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/correct-a-domain-or-id">Claude EnterpriseでMCPトンネルのドメインまたはIDを修正する</a></td>
+<td>誤って保存されたドメインやIDを訂正し、正しい認証情報とCAを反映する手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/forward-proxy">Claude EnterpriseでMCPトンネル用フォワードプロキシを設定する</a></td>
+<td>MCPトンネルの外向き通信をTLS傍受対応の<span class="term" tabindex="0">HTTP<span class="term-popup">エイチティーティーピー。Webの通信で使われる基本的な約束事（プロトコル）。ブラウザとサーバー、プログラム同士のやり取りの共通言語</span></span>フォワードプロキシ経由にする設定手順</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/limits">Claude EnterpriseのMCPトンネル制限と認証情報</a></td>
+<td>認証情報の有効期限、トンネル数・ルート数・クライアント数、MCPサーバーの接続制約を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/maintain">Claude EnterpriseにおけるMCPトンネルの有効期限と更新</a></td>
+<td>接続トークン、証明書、CAの期限を追跡し、事前更新とサーバー証明書の更新確認を行う</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/manage-your-certificates">Claude Enterpriseで独自のMCPトンネル証明書を追加・確認・更新する</a></td>
+<td>独自証明書のCA登録、サーバー証明書と鍵の検証、期限前の更新手順を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/migration">Claude EnterpriseでのMCPトンネル移行</a></td>
+<td>現行リリースへの更新と研究プレビュー版からの移行手順を構成別に案内。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/network-requirements">Claude EnterpriseにおけるMCPトンネルのネットワーク要件</a></td>
+<td>MCPトンネルに必要な外向き接続、IP許可リスト、転送プロキシ設定を解説する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/oauth">Claude EnterpriseでMCPトンネル経由のOAuthサインインを設定する</a></td>
+<td>非公開またはAnthropicからのアクセスを拒否する認可サーバーへ、トンネル経由でOAuthサインインを構成する</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview">Claude EnterpriseにおけるMCPトンネル</a></td>
+<td>Claude Enterpriseで社内MCPサーバーをカスタムコネクターとして利用するトンネル設定と接続方式。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/releases">Claude EnterpriseのMCPトンネルリリース</a></td>
+<td>Helmチャート3.0.0以降の対応版と各イメージのバージョン・ダイジェスト、検証および更新手順を案内。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/remove-a-tunnel">Claude EnterpriseでMCPトンネルを削除する</a></td>
+<td>コネクタと全スタックを停止し、トンネルをアーカイブして認証情報を削除する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/repairs">Claude EnterpriseでのMCPトンネル設定の修復</a></td>
+<td>設定の再実行やCAの失効・切り替え、消失したDocker Composeデータの復元手順を説明。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/replace-a-connect-token">Claude EnterpriseでMCPトンネルの接続トークンを置き換える</a></td>
+<td>Ownerが新しい接続トークンを発行し、各インストールを切り替えてから旧トークンを失効させる手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/replace-the-ca">Claude EnterpriseでMCPトンネルのCAを交換する</a></td>
+<td>証明書の提供形態ごとに、期限切れ・失効したMCPトンネルCAを交換する手順を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-compromise">Claude Enterpriseにおける侵害されたMCPトンネルへの対応</a></td>
+<td>侵害が疑われるMCPトンネルをアーカイブし、ログ保存と再構築で対応する手順を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-leak">Claude Enterpriseで漏えいしたMCPトンネル認証情報への対応</a></td>
+<td>漏えいしたトークンを失効し、証明書や設定変更を確認して新しいトークンを再発行する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/security">Claude EnterpriseのMCPトンネルセキュリティモデル</a></td>
+<td>MCPトンネルの通信経路、TLS・OAuth認証、残存脅威と組織の責任を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/setup-docker-compose">Claude EnterpriseでDocker Composeを使ってMCPトンネルをセットアップ</a></td>
+<td>Linuxホストへトンネルスタックを導入し、証明書を準備してMCPサーバーを接続する手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/setup">HelmでClaude EnterpriseのMCPトンネルを設定する</a></td>
+<td>HelmなどでKubernetesにトンネルスタックを配備し、MCPサーバーを接続する手順。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/several-installs">Claude Enterpriseで複数<span class="term" tabindex="0">クラス<span class="term-popup">データとその操作をひとまとめにした設計図。オブジェクト指向の基本単位</span></span>ターまたはホストにMCPトンネルを構成する</a></td>
+<td>複数クラスターやホストで同一MCPトンネルを稼働させる手順と注意点を説明</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/troubleshooting">Claude EnterpriseでのMCPトンネルのトラブルシューティング</a></td>
+<td>接続、証明書、ルーティング、OAuthなど、MCPトンネル障害の診断と対処を案内</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview">Claude Platform上のMCPトンネル</a></td>
+<td>ワークスペースと非公開MCPサーバーを送信専用トンネルで接続する研究プレビュー機能。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts">アーキテクチャと構成要素</a></td>
 <td>MCPトンネル構成の各コンポーネントの正式名称と別名を定義する</td>
 </tr>
@@ -1680,7 +1792,7 @@
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-helm">HelmでMCPトンネルをデプロイ</a></td>
-<td>公式HelmチャートでKubernetes<span class="term" tabindex="0">クラス<span class="term-popup">データとその操作をひとまとめにした設計図。オブジェクト指向の基本単位</span></span>タにトンネルスタックをデプロイする手順</td>
+<td>公式HelmチャートでKubernetesクラスタにトンネルスタックをデプロイする手順</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview">MCPトンネル概要</a></td>
@@ -1885,7 +1997,7 @@
 </tbody>
 </table></div>
 <h3>CLI・SDK・ライブラリ</h3>
-<p><strong>21ページ</strong></p>
+<p><strong>22ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1959,6 +2071,10 @@
 <td>Ruby 3.2.0+向けAnthropic SDKのインストール・SSEストリーミング・ツール実行・Sorbet型対応を紹介</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust">Rust SDK</a></td>
+<td>ベータ版の非同期Rust SDKの導入・設定、型付きAPI、画像・文書入力、ストリーミングを解説。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform">Terraformプロバイダー</a></td>
 <td>Anthropic公式Terraformプロバイダーの導入、認証、環境・エージェント作成方法</td>
 </tr>
@@ -1981,7 +2097,7 @@
 </tbody>
 </table></div>
 <h3>Managed Agents（エージェント基盤）</h3>
-<p><strong>82ページ</strong></p>
+<p><strong>95ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -2215,12 +2331,28 @@
 <td>セルフホスト型は推論プロバイダー選択やSSO等の機能を持つ一方、ホスト型との差異を確認</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows">セルフホスト型Claude Managed Agentsの動的ワークフロー</a></td>
+<td>実行範囲、予算・起動数の制限、停止、無効化の方法を説明</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/email">メール</a></td>
 <td>自己ホスト型エージェントのSMTP設定とリスク検知・停止通知の送信手順。</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/files">セルフホスト型Claude Managed Agents向けFiles API</a></td>
+<td>ファイルストアを有効化し、ファイルの再利用やサンドボックスとの入出力を実現する方法を説明。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories">自己ホスト型Claude Managed Agents向けGitリポジトリ</a></td>
+<td>許可するGitホストとプッシュ先ブランチを設定し、エージェントに安全なclone・pushをさせる方法。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider">Inference provider</a></td>
 <td>セルフホスト型サーバーをBedrock、Google Cloud、Foundry、独自ゲートウェイなどの推論プロバイダーへ接続する設定方法</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support">推論プロバイダー別の機能対応</a></td>
+<td>自己ホスト型Managed AgentsにおけるWebツール、推論リージョン、フォールバック、高速モードの対応状況を解説。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore">データベース復元後も一時停止を維持する</a></td>
@@ -2231,12 +2363,24 @@
 <td>2つのHelmチャートでセルフホスト型Claude Managed AgentsをKubernetesに導入し、サンドボックスでセッションを実行する手順</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc">runcでサンドボックスを実行</a></td>
+<td>gVisorやKataが使えないKubernetesノードで、専用ノードとRuntimeClassを設定しruncを実行する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers">セルフホスト型Claude Managed AgentsのMCPサーバー</a></td>
+<td>許可ホスト名やポートでMCP接続を制限し、プライベートアドレスや独自CAにも対応する。</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent">サーバー上のエージェントを一時停止する</a></td>
-<td>自己ホスト型サーバーのエージェントを<span class="term" tabindex="0">HTTP<span class="term-popup">エイチティーティーピー。Webの通信で使われる基本的な約束事（プロトコル）。ブラウザとサーバー、プログラム同士のやり取りの共通言語</span></span>で一時停止・再開し、実行中セッションを中断する。</td>
+<td>自己ホスト型サーバーのエージェントをHTTPで一時停止・再開し、実行中セッションを中断する。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart">自己ホスト型Claude Managed Agentsのクイックスタート</a></td>
 <td>Docker Composeで開発環境を確認し、初回セッションを実行する手順</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup">データベースバックアップの復元</a></td>
+<td>自己ホスト型Managed AgentsのDB復元手順。データ消失、処理の再実行、一時停止解除に注意。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection">リスク検出</a></td>
@@ -2263,12 +2407,36 @@
 <td>リスク検出が実行・完了しない場合やメールが届かない場合の原因と対処法を案内。</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back">アップグレードのロールバック</a></td>
+<td>自己ホスト型Managed Agentsのアップグレード障害時に、再デプロイまたはDBバックアップ復元で旧リリースへ戻す手順と注意点を説明。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files">自己ホスト型Claude Managed Agentsのサンドボックスファイルと時間制限</a></td>
+<td>ファイルの入出力・保持期間と、1時間上限後の引き継ぎ内容を説明</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments">セルフホスト型Claude Managed Agentsのスケジュールデプロイ</a></td>
+<td>定期実行の開始確認、権限、障害監視、離職者の実行停止方法を解説</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox">サーバー上のサンドボックスを停止する</a></td>
 <td>自己ホスト環境で、侵害の疑いや停止処理の長期化があるサンドボックスを手動停止する手順と注意点を解説。</td>
 </tr>
 <tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting">自己ホスト型Claude Managed Agentsのトラブルシューティング</a></td>
+<td>アップグレード失敗、セッション停止、ツール欠落などの診断と対処を解説</td>
+</tr>
+<tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade">セルフホスト型Claude Managed Agentsのアップグレード</a></td>
 <td>KubernetesとDocker Composeでのアップグレード・ロールバック手順とバージョン別対応</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases">自己ホスト型アップグレードの特殊ケース</a></td>
+<td>KubernetesやDocker Compose、DB、認証、ネットワーク構成ごとの追加作業を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools">セルフホスト型Claude Managed Agents向けWebツール</a></td>
+<td>セルフホスト環境でWeb検索・取得を有効化し、閲覧ドメインや取得トークン数を制限する設定手順。</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants">ワークロード認可グラント</a></td>
