@@ -231,7 +231,7 @@
         </div>
 
         <article class="chapter-body">
-            <h1>22 公式ドキュメント索引 — 581ページの1行要約と新規ページ監視</h1>
+            <h1>22 公式ドキュメント索引 — 597ページの1行要約と新規ページ監視</h1>
 <div class="callout callout-info"><p>Anthropic公式ドキュメントのうち Claude Code 全ページと platform 側のLLM工学関連
 セクションを一括要約した索引。毎日の監視<span class="term" tabindex="0">cron<span class="term-popup">クロン。Linuxで「毎日6時」「30分ごと」等の定期実行を予約する仕組み。予約実行の登録表（crontab）に書いて運用する</span></span>が公式サイトの新規ページを検出し、
 この章へ自動追記する。</p></div>
@@ -243,10 +243,10 @@
 <li><strong>層の対応は第21章</strong> — <span class="term" tabindex="0">プロンプト<span class="term-popup">AIに渡す指示文のこと。「この機能を作って」「この文を直して」等</span></span>〜グラフの5層のどれに効くページかは
 <a href="21-agent-engineering-layers.html">第21章 <span class="term" tabindex="0">エージェント<span class="term-popup">与えられた目標に向かって、自分で手順を組み立てて作業を進めるAIプログラム。質問に答えるだけのチャットAIと違い、「調べる→書く→確認する」を自律的に行う</span></span>工学の階層</a> で俯瞰できる</li>
 </ol>
-<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>264ページ</strong>（言語別索引11件は対象外）+
-<code>platform.claude.com</code> のLLM工学関連7セクション <strong>317ページ</strong>
+<p>対象範囲: <code>code.claude.com</code> の英語コンテンツ <strong>272ページ</strong>（言語別索引11件は対象外）+
+<code>platform.claude.com</code> のLLM工学関連7セクション <strong>325ページ</strong>
 （<span class="term" tabindex="0">API<span class="term-popup">Application Programming Interface（エーピーアイ）の略。あるプログラムの機能を、別のプログラムから呼び出せるようにした「窓口」</span></span>リファレンス等の機械生成ページは対象外）。
-合計 <strong>581ページ</strong>・最終更新 2026-12-17。</p>
+合計 <strong>597ページ</strong>・最終更新 2026-12-19。</p>
 <h2>新規ページ監視の仕組み</h2>
 <p>公式ドキュメントは <code>llms.txt</code>（全ページの機械可読索引）を公開している。
 監視cronが毎日この索引を取得して既知URLリストと<span class="term" tabindex="0">差分<span class="term-popup">変更前後の違い。git diffのように「何がどう変わったか」を示すもの</span></span>を取り、新規ページを検出すると:</p>
@@ -260,7 +260,7 @@
 <hr />
 <h2>Claude Code 公式（code.claude.com・全ページ）</h2>
 <h3>基本・概要・始め方</h3>
-<p><strong>177ページ</strong></p>
+<p><strong>185ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -838,6 +838,38 @@
 <td>セキュリティ保護機能、権限ベース設計、組み込み保護、プロンプトインジェクション対策の説明</td>
 </tr>
 <tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials">セルフホスト型Agent Proxyの認証情報</a></td>
+<td>シークレット参照で認証情報をプロキシ側に保持し、AWSやGoogle CloudのIDも利用します。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-data">セルフホスト型Agent ProxyがAnthropicに送信するデータ</a></td>
+<td>自己ホスト型プロキシが送るAPI呼び出し、リクエスト検査、GitHub転送データと秘匿値の扱いを説明</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy">自己ホスト型Agent Proxyを本番環境にデプロイ</a></td>
+<td>ランナー登録経路、障害時の影響、GitHub制限、Kubernetesでの実行方法を解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks">セルフホスト型 Agent Proxy のリクエストフックとリダクション</a></td>
+<td>リクエストを遮断・応答するフックの作成と、ヘッダーやクエリ値の伏せ字化・削除方法を解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-reference">自己ホスト型 Agent Proxy リファレンス</a></td>
+<td>自己ホスト型Agent Proxyの設定、ファイル、サービス構成、<span class="term" tabindex="0">ポート<span class="term-popup">同じPCの中で複数のプログラムが通信を待ち受けるための「窓口番号」。8787番・3000番のように番号で区別する</span></span>、ネットワークを解説。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-setup">セルフホスト型Agent Proxyのセットアップ</a></td>
+<td>Linux VMにAgent Proxyを構築し、鍵の配置とランナーからの接続設定を行う手順。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting">セルフホスト型Agent Proxyの更新とトラブルシューティング</a></td>
+<td>更新やロールバック、キー漏えい・マシン露出への対応、障害とエラーの診断手順を説明。</td>
+</tr>
+<tr>
+<td><a href="https://code.claude.com/docs/en/self-hosted-agent-proxy">セルフホスト型Agent Proxy</a></td>
+<td>自社ネットワークでClaude Codeセッションの通信を検査・認証し、内部APIへ安全に転送するプロキシ</td>
+</tr>
+<tr>
 <td><a href="https://code.claude.com/docs/en/self-hosted-environments-configuration">セルフホスト環境でのセッションのカスタマイズ</a></td>
 <td>ランナーでラッ<span class="term" tabindex="0">パース<span class="term-popup">文字で書かれたデータを、プログラムが扱える構造に変換すること。JSONパース＝JSON文字列→データ構造</span></span>クリプトやフックを使いセッション単位の認証情報やライフサイクルを設定</td>
 </tr>
@@ -871,7 +903,7 @@
 </tr>
 <tr>
 <td><a href="https://code.claude.com/docs/en/sessions">セッション管理</a></td>
-<td>CLIでのセッション管理（再開・分岐・切替・エクス<span class="term" tabindex="0">ポート<span class="term-popup">同じPCの中で複数のプログラムが通信を待ち受けるための「窓口番号」。8787番・3000番のように番号で区別する</span></span>）方法を解説</td>
+<td>CLIでのセッション管理（再開・分岐・切替・エクスポート）方法を解説</td>
 </tr>
 <tr>
 <td><a href="https://code.claude.com/docs/en/settings-example"><span class="term" tabindex="0">設定ファイル<span class="term-popup">プログラムの動作を決める設定値を書いたファイル。コード本体を書き換えずに、設定だけ変えられるようにする</span></span>の例</a></td>
@@ -1365,7 +1397,7 @@
 </table></div>
 <h2>Platform 公式（platform.claude.com・LLM工学関連）</h2>
 <h3>Build with Claude（プロンプト・コンテキスト・effort等）</h3>
-<p><strong>64ページ</strong></p>
+<p><strong>72ページ</strong></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -1589,6 +1621,38 @@
 <tr>
 <td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">構造化出力（Structured outputs）</a></td>
 <td>JSON出力と厳格なツール使用で、Claudeの応答を指定スキーマに準拠させる機能を紹介する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content">構造化出力によるコンテンツの分類</a></td>
+<td>JSONスキーマに従い、フィードバックをカテゴリ・信頼度・タグ・感情に分類する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use">JSON出力と厳密なツール使用の組み合わせ</a></td>
+<td>JSON出力形式と厳密なツール呼び出しを併用し、有効な<span class="term" tabindex="0">引数<span class="term-popup">コマンドや関数に渡す補足の指定。ls -la の -la の部分のように、動作を細かく指示する値</span></span>と構造化された最終応答を保証する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data">構造化出力によるデータ抽出</a></td>
+<td>構造化出力を用いて、非構造化テキストからスキーマ準拠のJSONへ請求書項目を抽出する。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses">構造化出力によるAPIレスポンスのフォーマット</a></td>
+<td>JSONスキーマに従うAPI対応レスポンス本文をClaudeに生成させる方法。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema">構造化出力に生のJSONスキーマを使用する</a></td>
+<td>ファイル、OpenAPI、実行時生成コードのJSONスキーマを構造化出力に渡す方法</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">構造化出力のスキーマ規則</a></td>
+<td>対応するJSON Schema機能、制約、プロパティ順序、複雑度上限、キャッシュを解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers">構造化出力のSDKヘルパー</a></td>
+<td>SDKによるスキーマ簡略化と応答検証、Java固有の型・検証制約を解説。</td>
+</tr>
+<tr>
+<td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting">構造化出力のトラブルシューティング</a></td>
+<td>スキーマ不一致、出力途中、拒否、enumの大文字小文字、空オブジェクトへの対処法を解説</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/build-with-claude/task-budgets">タスクバジェット</a></td>
@@ -2060,7 +2124,7 @@
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php">PHP SDK</a></td>
-<td>PHP 8.1+向けベータ版SDK。Composerで導入し、名前付き<span class="term" tabindex="0">引数<span class="term-popup">コマンドや関数に渡す補足の指定。ls -la の -la の部分のように、動作を細かく指示する値</span></span>でAPIを呼び出す方法を解説</td>
+<td>PHP 8.1+向けベータ版SDK。Composerで導入し、名前付き引数でAPIを呼び出す方法を解説</td>
 </tr>
 <tr>
 <td><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python">Python SDK</a></td>
